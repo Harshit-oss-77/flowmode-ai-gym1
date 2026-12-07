@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#ea580c" />
+<title>Flowmode Fitness — Preet Vihar | Gym, AI Form Coach & 3D Exercise Library</title>
+<meta name="description" content="Flowmode Fitness, Preet Vihar Delhi. 3D biomechanics exercise library, AI form coaching, South Asian BMI lab, Indian diet planner, transparent membership plans. 4.9★ · 269+ reviews." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          mist: '#f8fafc',
+          charcoal: '#111827',
+          athletic: '#ea580c',
+          wa: '#16a34a'
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  html, body { overflow-x: clip; }
+  body { -webkit-font-smoothing: antialiased; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  section[id] { scroll-margin-top: 84px; }
+  .gauge-arc { transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1), stroke .4s ease; }
+  .bar-fill { transition: width .7s cubic-bezier(.4,0,.2,1); }
+  #trialPass { transition: transform .18s ease-out, box-shadow .3s ease; transform-style: preserve-3d; will-change: transform; }
+  .term-card { transition: transform .2s ease, box-shadow .2s ease; }
+  .term-card:hover { transform: translateY(-2px); }
+  .fade-in { animation: fadeIn .35s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; }
+</style>
+</head>
+<body class="bg-mist text-charcoal font-sans antialiased">
+
+<!-- ============ 1. STICKY SINGLE-LINE NAVBAR ============ -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+  <div class="mx-auto max-w-7xl px-3 sm:px-4">
+    <div class="flex items-center gap-2 h-16 overflow-x-auto no-scrollbar">
+
+      <a href="#home" class="flex items-center gap-2 shrink-0 whitespace-nowrap mr-auto">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-athletic text-white font-black text-lg shadow-sm shadow-orange-200">F</span>
+        <span class="leading-tight">
+          <span class="block text-[13px] sm:text-sm font-extrabold tracking-tight">Flowmode Fitness</span>
+          <span class="block text-[10px] text-slate-500 font-semibold -mt-0.5">Preet Vihar</span>
+        </span>
+      </a>
+
+      <!-- Language toggle -->
+      <div class="flex items-center shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-extrabold">
+        <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">EN</button>
+        <button data-lang="hi" class="lang-btn px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">Hinglish</button>
+      </div>
+
+      <!-- Live IST open badge -->
+      <span id="openBadge" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold bg-slate-100 text-slate-600">
+        <span id="openDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        <span id="openText">—</span>
+      </span>
+
+      <a href="posture.html" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full border border-charcoal/15 bg-white px-3 py-2 text-[11px] sm:text-xs font-extrabold text-charcoal hover:bg-charcoal hover:text-white transition">
+        <span>🤖</span><span data-i18n="nav_ai">AI Form Coach</span>
+      </a>
+
+      <a href="#plans" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-athletic px-3.5 py-2 text-[11px] sm:text-xs font-extrabold text-white shadow-sm shadow-orange-200 hover:bg-orange-700 transition">
+        <span data-i18n="nav_trial">Free Trial</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative overflow-hidden bg-mist">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-orange-100/60 blur-3xl"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-emerald-100/40 blur-3xl"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-16">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-slate-600 shadow-sm">
+          <span class="text-athletic">★</span>
+          <span id="heroRating">4.9★ · 269+ Reviews</span>
+          <span class="text-slate-300">|</span>
+          <span>C-54, Vikas Marg</span>
+        </div>
+
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
+          <span data-i18n="hero_h1a">Train Smarter,</span><br />
+          <span class="text-athletic" data-i18n="hero_h1b">Not Just Harder.</span>
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl" data-i18n="hero_sub">
+          Preet Vihar's science-first gym. 3D biomechanics coaching, AI form checks, South Asian health metrics
+          and Indian diet plans — all under one roof.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#plans" class="inline-flex items-center gap-2 rounded-xl bg-charcoal px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-slate-300 hover:bg-black transition">
+            <span data-i18n="hero_cta1">Claim Free Trial</span>
+            <span>→</span>
+          </a>
+          <a href="posture.html" class="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-5 py-3 text-sm font-extrabold text-charcoal hover:border-athletic hover:text-athletic transition">
+            <span>📷</span><span data-i18n="hero_cta2">Try AI Form Coach</span>
+          </a>
+          <a href="#health" class="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-5 py-3 text-sm font-extrabold text-charcoal hover:border-athletic hover:text-athletic transition">
+            <span>🩺</span><span data-i18n="hero_cta3">Health Lab</span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-3 max-w-md">
+          <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center shadow-sm">
+            <div class="text-xl sm:text-2xl font-black text-athletic">269+</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wide" data-i18n="stat_reviews">Google Reviews</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center shadow-sm">
+            <div class="text-xl sm:text-2xl font-black text-charcoal">4.9★</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wide" data-i18n="stat_rating">Avg Rating</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-3 text-center shadow-sm">
+            <div class="text-xl sm:text-2xl font-black text-wa">5AM</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wide" data-i18n="stat_open">Opens Daily</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live 3D Preview -->
+      <div class="relative">
+        <div class="rounded-3xl bg-white border border-slate-200 p-3 sm:p-4 shadow-xl shadow-slate-200/70">
+          <div class="flex items-center justify-between px-1 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-[11px] sm:text-xs font-extrabold text-slate-700" data-i18n="hero_live">Live 3D Preview — Squat</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Lab3D</span>
+          </div>
+
+          <iframe
+            src="lab3d.html?embed=1&ex=squat"
+            class="w-full h-[360px] sm:h-[420px] rounded-2xl border-0 bg-slate-50"
+            loading="lazy"
+            title="Flowmode 3D exercise preview"></iframe>
+
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="lab3d.html?ex=squat" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-charcoal px-3 py-2.5 text-[11px] sm:text-xs font-extrabold text-white hover:bg-black transition">
+              <span>🧊</span><span data-i18n="hero_full">Open Full 3D Lab</span>
+            </a>
+            <a href="posture.html" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-[11px] sm:text-xs font-extrabold text-charcoal hover:border-athletic hover:text-athletic transition">
+              <span>📷</span><span data-i18n="hero_cam">AI Camera</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 3D BIOMECHANICS EXERCISE LIBRARY ============ -->
+<section id="library" class="bg-white border-y border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-orange-50 text-athletic px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="lib_tag">3D Biomechanics</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="lib_title">Exercise Library</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="lib_sub">
+        Tap a lift to load its live 3D stage, muscle map, form fix list and a coach-approved video tutorial.
+      </p>
+    </div>
+
+    <div class="mt-6 flex gap-2 overflow-x-auto no-scrollbar pb-1" id="libPills"></div>
+
+    <div class="mt-5 grid lg:grid-cols-5 gap-5">
+
+      <div class="lg:col-span-3 rounded-3xl bg-charcoal p-3 sm:p-4 shadow-xl">
+        <div class="flex items-center justify-between px-1 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-extrabold text-slate-200" data-i18n="lib_stage">Live 3D Stage</span>
+          </div>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Flowmode Lab</span>
+        </div>
+        <iframe id="lib3dFrame"
+          src="lab3d.html?embed=1&ex=squat"
+          class="w-full h-[380px] sm:h-[450px] rounded-2xl border-0 bg-slate-800"
+          loading="lazy"
+          title="3D exercise stage"></iframe>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-4" id="libDetails"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MODERN HEALTH LAB ============ -->
+<section id="health" class="bg-mist">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-emerald-50 text-wa px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="health_tag">Health Lab</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="health_title">South Asian Health Lab</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="health_sub">
+        Indian bodies need Indian cut-offs. We use the South Asian BMI scale (18.5–22.9 normal), waist-to-height ratio and US Navy body fat.
+      </p>
+    </div>
+
+    <div class="mt-6 grid lg:grid-cols-5 gap-5">
+
+      <!-- FORM -->
+      <div class="lg:col-span-3 rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-2 gap-3">
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_gender">Gender</label>
+            <select id="hGender" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic">
+              <option value="male" data-i18n="opt_male">Male</option>
+              <option value="female" data-i18n="opt_female">Female</option>
+            </select>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_age">Age (years)</label>
+            <input id="hAge" type="number" inputmode="numeric" placeholder="28" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic" />
+          </div>
+
+          <div class="col-span-2">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_height">Height</label>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="relative">
+                <input id="hFt" type="number" inputmode="numeric" placeholder="5" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 pr-9 text-sm font-semibold outline-none focus:border-athletic" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">ft</span>
+              </div>
+              <div class="relative">
+                <input id="hIn" type="number" inputmode="numeric" placeholder="8" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 pr-9 text-sm font-semibold outline-none focus:border-athletic" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">in</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_weight">Weight (kg)</label>
+            <input id="hKg" type="number" inputmode="decimal" placeholder="72" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic" />
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_waist">Waist (in)</label>
+            <input id="hWaist" type="number" inputmode="decimal" placeholder="34" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic" />
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_neck">Neck (in)</label>
+            <input id="hNeck" type="number" inputmode="decimal" placeholder="15" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic" />
+          </div>
+
+          <div class="col-span-2 sm:col-span-1" id="hipWrap">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_hip">Hip (in) — women</label>
+            <input id="hHip" type="number" inputmode="decimal" placeholder="38" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic" />
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_activity">Activity Level</label>
+            <select id="hActivity" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic">
+              <option value="1.2" data-i18n="act_1">Sedentary (desk job)</option>
+              <option value="1.375" data-i18n="act_2">Lightly active (1–2 days)</option>
+              <option value="1.55" selected data-i18n="act_3">Moderately active (3–4 days)</option>
+              <option value="1.725" data-i18n="act_4">Very active (5–6 days)</option>
+              <option value="1.9" data-i18n="act_5">Athlete (2x daily)</option>
+            </select>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5" data-i18n="lbl_goal">Goal</label>
+            <select id="hGoal" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold outline-none focus:border-athletic">
+              <option value="fl" data-i18n="goal_fl">Fat Loss</option>
+              <option value="lr" selected data-i18n="goal_lr">Lean Recomp</option>
+              <option value="mg" data-i18n="goal_mg">Muscle Gain</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="calcBtn" class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 rounded-xl bg-athletic px-4 py-3 text-sm font-extrabold text-white shadow-sm shadow-orange-200 hover:bg-orange-700 transition">
+            <span>📊</span><span data-i18n="lbl_calc">Calculate My Numbers</span>
+          </button>
+          <button id="resetBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm font-extrabold text-slate-600 hover:border-slate-300 transition">
+            <span data-i18n="lbl_reset">Reset</span>
+          </button>
+        </div>
+
+        <p id="healthErr" class="hidden mt-3 text-xs font-bold text-red-600"></p>
+
+        <!-- RESULT GRID -->
+        <div id="healthResults" class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- GAUGE -->
+      <div class="lg:col-span-2 rounded-3xl bg-charcoal p-5 sm:p-6 shadow-xl flex flex-col">
+        <div class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400" data-i18n="gauge_title">South Asian BMI</div>
+
+        <div class="relative mx-auto mt-3 grid place-items-center" style="width:190px;height:190px;">
+          <svg viewBox="0 0 140 140" class="absolute inset-0 w-full h-full -rotate-90">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="#1f2937" stroke-width="12" />
+            <circle id="bmiArc" class="gauge-arc" cx="70" cy="70" r="58" fill="none" stroke="#ea580c"
+              stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+          </svg>
+          <div class="relative text-center">
+            <div id="bmiValue" class="text-3xl font-black text-white leading-none">—</div>
+            <div id="bmiCat" class="mt-1.5 text-[11px] font-extrabold uppercase tracking-widest text-slate-400" data-i18n="await">Awaiting input</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2 text-center">
+          <div class="rounded-xl bg-white/5 px-2 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400" data-i18n="scale_normal">Normal</div>
+            <div class="text-xs font-extrabold text-emerald-400">18.5 – 22.9</div>
+          </div>
+          <div class="rounded-xl bg-white/5 px-2 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400" data-i18n="scale_over">Overweight</div>
+            <div class="text-xs font-extrabold text-amber-400">23.0 – 24.9</div>
+          </div>
+          <div class="rounded-xl bg-white/5 px-2 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400" data-i18n="scale_obese">Obese</div>
+            <div class="text-xs font-extrabold text-red-400">≥ 25.0</div>
+          </div>
+          <div class="rounded-xl bg-white/5 px-2 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wide text-slate-400" data-i18n="scale_whtr">Waist ÷ Height</div>
+            <div class="text-xs font-extrabold text-emerald-400">&lt; 0.50</div>
+          </div>
+        </div>
+
+        <p class="mt-auto pt-4 text-[11px] leading-relaxed text-slate-400" data-i18n="gauge_note">
+          South Asian cut-offs are lower because visceral fat accumulates at a smaller waist. ICMR-NIN recommends 18.5–22.9 as the healthy band.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- HEALTH TERMS -->
+    <div class="mt-10">
+      <h3 class="text-lg sm:text-2xl font-black tracking-tight" data-i18n="terms_title">Decode Your Health Terms</h3>
+      <p class="mt-1 text-sm text-slate-600" data-i18n="terms_sub">Tap a card to see what it actually means for you.</p>
+      <div id="termsGrid" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- HEALTHY MINIMUMS CHECKLIST -->
+    <div class="mt-10 rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-black tracking-tight" data-i18n="chk_title">Daily Healthy Minimums</h3>
+          <p class="mt-1 text-sm text-slate-600" data-i18n="chk_sub">Based on ICMR-NIN & WHO guidance. Tick what you already hit today.</p>
+        </div>
+        <div class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-600">
+          <span id="chkCount">0</span> / <span id="chkTotal">7</span>
+        </div>
+      </div>
+      <div id="chkGrid" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 4. INDIAN DIET PLANNER ============ -->
+<section id="diet" class="bg-white border-y border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-orange-50 text-athletic px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="diet_tag">Nutrition</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="diet_title">Indian Macro & Micronutrient Planner</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="diet_sub">
+        Real Indian food — dal, roti, paneer, eggs, chicken. Pick your goal and preference to get a 5-meal day.
+      </p>
+    </div>
+
+    <div class="mt-5 grid sm:grid-cols-2 gap-4">
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-2" data-i18n="diet_goal">Goal</div>
+        <div class="flex flex-wrap gap-2" id="dietGoalPills"></div>
+      </div>
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-2" data-i18n="diet_pref">Preference</div>
+        <div class="flex flex-wrap gap-2" id="dietPrefPills"></div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid lg:grid-cols-3 gap-5">
+
+      <div class="lg:col-span-2 rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-black" data-i18n="diet_plan5">Your 5-Meal Day</h3>
+          <span id="dietKcalBadge" class="rounded-full bg-charcoal px-3 py-1 text-[11px] font-extrabold text-white">—</span>
+        </div>
+        <div id="mealList" class="mt-3 space-y-2.5"></div>
+      </div>
+
+      <div class="space-y-4">
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <h3 class="text-base font-black" data-i18n="macro_title">Macro Targets</h3>
+          <div id="macroBars" class="mt-3 space-y-3"></div>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <h3 class="text-base font-black" data-i18n="micro_title">Micronutrient Tracker</h3>
+          <div id="microList" class="mt-3 space-y-2.5"></div>
+        </div>
+
+        <button id="dietWaBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-wa px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-200 hover:bg-green-700 transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.03.24-2.9-.6-2.26-1.02-3.68-3.4-3.79-3.55-.11-.16-.9-1.2-.9-2.29 0-1.09.57-1.63.77-1.85.2-.22.44-.28.59-.28.15 0 .29 0 .42.01.14.01.32-.05.5.38.19.45.63 1.55.69 1.66.06.11.1.24.02.39-.08.16-.12.25-.24.39-.12.14-.25.31-.36.42-.12.11-.24.24-.1.47.14.24.62 1.02 1.33 1.65.91.81 1.67 1.06 1.91 1.18.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.26z"/></svg>
+          <span data-i18n="diet_wa">Send My Report on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. FACILITIES & LIVE CROWD ============ -->
+<section id="facilities" class="bg-mist">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-slate-200 text-charcoal px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="fac_tag">The Floor</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="fac_title">Facilities & Live Crowd</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="fac_sub">
+        Five training zones. Check peak hours before you leave home so you never wait for a rack again.
+      </p>
+    </div>
+
+    <div class="mt-5 flex gap-2 overflow-x-auto no-scrollbar pb-1" id="zoneTabs"></div>
+
+    <div class="mt-5 grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 rounded-3xl bg-charcoal p-5 sm:p-6 shadow-xl">
+        <div id="zoneContent"></div>
+      </div>
+      <div class="lg:col-span-2 rounded-3xl bg-white border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-base font-black" data-i18n="crowd_title">Today's Crowd Level</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="crowd_sub">Average footfall for the selected zone (IST).</p>
+        <div id="crowdBars" class="mt-4 space-y-4"></div>
+        <div class="mt-5 rounded-2xl bg-emerald-50 border border-emerald-100 p-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700" data-i18n="crowd_best">Best time to train</div>
+          <div class="mt-1 text-sm font-extrabold text-charcoal" id="bestTime">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. MEMBERSHIP PLANS + 3D TILT TRIAL PASS ============ -->
+<section id="plans" class="bg-white border-y border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-orange-50 text-athletic px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="plans_tag">Pricing</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="plans_title">Transparent ₹ Membership</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="plans_sub">
+        No joining fee. No hidden charges. Every plan includes the 3D library, AI form coaching and your diet plan.
+      </p>
+    </div>
+
+    <div id="planGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+    <!-- 3D TILTING VIP FREE TRIAL PASS -->
+    <div class="mt-10 grid lg:grid-cols-2 gap-6 items-center">
+
+      <div class="order-2 lg:order-1">
+        <h3 class="text-xl sm:text-3xl font-black tracking-tight" data-i18n="trial_title">Your VIP Free Trial Pass</h3>
+        <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="trial_sub">
+          One full day of access — floor, cardio deck, InBody scan and a coach walkthrough. Zero card required.
+        </p>
+
+        <div class="mt-4 space-y-2.5">
+          <input id="trialName" type="text" placeholder="Your name" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-athletic" />
+          <input id="trialPhone" type="tel" inputmode="numeric" placeholder="WhatsApp number (10 digits)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-athletic" />
+          <button id="trialBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-athletic px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 hover:bg-orange-700 transition">
+            <span>🎟️</span><span data-i18n="trial_btn">Claim My Free Pass</span>
+          </button>
+          <p id="trialErr" class="hidden text-xs font-bold text-red-600"></p>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 flex justify-center">
+        <div id="trialPass" class="w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl"
+             style="background:linear-gradient(135deg,#111827 0%,#1f2937 55%,#ea580c 140%);">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-orange-400">Flowmode Fitness</div>
+              <div class="mt-1 text-lg font-black leading-tight">VIP FREE TRIAL</div>
+            </div>
+            <div class="grid place-items-center w-10 h-10 rounded-xl bg-white/10 text-lg">⚡</div>
+          </div>
+
+          <div class="mt-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">Valid For</div>
+          <div class="text-2xl font-black">1 Full Day</div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 text-[11px]">
+            <div>
+              <div class="text-slate-400 font-bold uppercase tracking-widest text-[9px]">Member</div>
+              <div class="font-extrabold mt-0.5" id="passName">YOUR NAME</div>
+            </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase tracking-widest text-[9px]">Access</div>
+              <div class="font-extrabold mt-0.5">All Zones + InBody</div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-end justify-between">
+            <div class="text-[10px] font-bold text-slate-400">C-54, Vikas Marg, Preet Vihar</div>
+            <div class="text-[10px] font-black text-orange-400 tracking-widest">4.9★</div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-orange-500 to-amber-300"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. REVIEWS ============ -->
+<section id="reviews" class="bg-mist">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="max-w-2xl">
+        <span class="inline-block rounded-full bg-emerald-50 text-wa px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="rev_tag">Verified</span>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="rev_title">What Preet Vihar Says</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="rev_sub">4.9★ average across 269+ Google reviews.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 px-4 py-3 text-center shadow-sm">
+        <div class="text-2xl font-black text-athletic">4.9★</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">269+ Reviews</div>
+      </div>
+    </div>
+
+    <div id="reviewGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<!-- ============ 8. FAQ + MAP FOOTER ============ -->
+<section id="faq" class="bg-white border-t border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+    <div class="max-w-2xl">
+      <span class="inline-block rounded-full bg-slate-100 text-charcoal px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest" data-i18n="faq_tag">FAQ</span>
+      <h2 class="mt-3 text-2xl sm:text-4xl font-black tracking-tight" data-i18n="faq_title">Questions, Answered</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="faq_sub">Still stuck? WhatsApp us — we reply within minutes during open hours.</p>
+    </div>
+
+    <div id="faqList" class="mt-6 max-w-3xl space-y-2.5"></div>
+  </div>
+</section>
+
+<!-- MAP + FOOTER -->
+<footer id="contact" class="bg-charcoal text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-10 h-10 rounded-xl bg-athletic text-white font-black text-lg">F</span>
+          <div>
+            <div class="text-white font-extrabold leading-tight">Flowmode Fitness</div>
+            <div class="text-[11px] text-slate-400 font-semibold">Preet Vihar · Delhi</div>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-3 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="text-athletic">📍</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500" data-i18n="foot_addr">Address</div>
+              <div class="text-white font-semibold" id="footAddress">C-54, Vikas Marg, Preet Vihar, Delhi 110092</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-athletic">🕒</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500" data-i18n="foot_hours">Hours</div>
+              <div class="text-white font-semibold" data-i18n="foot_hours_val">Mon–Sun · 5:00 AM – 11:00 PM IST</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-athletic">📞</span>
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500" data-i18n="foot_call">Call / WhatsApp</div>
+              <a href="tel:+919205320808" class="text-white font-semibold hover:text-athletic transition">+91 92053 20808</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href="https://wa.me/919205320808" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 rounded-xl bg-wa px-4 py-2.5 text-xs font-extrabold text-white hover:bg-green-700 transition">
+            <span>💬</span><span data-i18n="foot_wa">WhatsApp Us</span>
+          </a>
+          <a href="posture.html" class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-white/20 transition">
+            <span>🤖</span><span data-i18n="nav_ai">AI Form Coach</span>
+          </a>
+          <a href="lab3d.html" class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-white/20 transition">
+            <span>🧊</span><span data-i18n="foot_lab">3D Lab</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
+        <iframe
+          src="https://www.google.com/maps?q=C-54,%20Vikas%20Marg,%20Preet%20Vihar,%20Delhi%20110092&output=embed"
+          class="w-full h-[300px] sm:h-[360px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Flowmode Fitness Preet Vihar location map"></iframe>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+      <div>© <span id="year"></span> Flowmode Fitness — Preet Vihar. <span data-i18n="foot_rights">All rights reserved.</span></div>
+      <div class="flex items-center gap-3">
+        <span>Made in Delhi 🇮🇳</span>
+        <span>·</span>
+        <span>EN | Hinglish</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+/* =====================================================================
+   GYM CONFIG
+   ===================================================================== */
+const GYM_CONFIG = {
+  brand: 'Flowmode Fitness',
+  area: 'Preet Vihar',
+  address: 'C-54, Vikas Marg, Preet Vihar, Delhi 110092',
+  phone: '919205320808',
+  phoneDisplay: '+91 92053 20808',
+  rating: '4.9★ · 269+ Reviews',
+  mapEmbed: 'https://www.google.com/maps?q=C-54,%20Vikas%20Marg,%20Preet%20Vihar,%20Delhi%20110092&output=embed',
+  waBase: 'https://wa.me/919205320808?text=',
+  openHour: 5,
+  closeHour: 23
+};
+
+/* =====================================================================
+   I18N DICTIONARY  (en = English, hi = Hinglish)
+   ===================================================================== */
+const I18N = {
+  nav_ai: { en: 'AI Form Coach', hi: 'AI Form Coach' },
+  nav_trial: { en: 'Free Trial', hi: 'Free Trial' },
+  badge_open: { en: 'Open Now', hi: 'Abhi Khula' },
+  badge_closed: { en: 'Closed', hi: 'Band' },
+
+  hero_h1a: { en: 'Train Smarter,', hi: 'Smart Training Karo,' },
+  hero_h1b: { en: 'Not Just Harder.', hi: 'Sirf Mehnat Nahi.' },
+  hero_sub: {
+    en: "Preet Vihar's science-first gym. 3D biomechanics coaching, AI form checks, South Asian health metrics and Indian diet plans — all under one roof.",
+    hi: 'Preet Vihar ka science-first gym. 3D biomechanics coaching, AI form check, South Asian health metrics aur Indian diet plans — sab ek hi roof ke neeche.'
+  },
+  hero_cta1: { en: 'Claim Free Trial', hi: 'Free Trial Lo' },
+  hero_cta2: { en: 'Try AI Form Coach', hi: 'AI Form Coach Try Karo' },
+  hero_cta3: { en: 'Health Lab', hi: 'Health Lab' },
+  stat_reviews: { en: 'Google Reviews', hi: 'Google Reviews' },
+  stat_rating: { en: 'Avg Rating', hi: 'Avg Rating' },
+  stat_open: { en: 'Opens Daily', hi: 'Roz Khulta' },
+  hero_live: { en: 'Live 3D Preview — Squat', hi: 'Live 3D Preview — Squat' },
+  hero_full: { en: 'Open Full 3D Lab', hi: 'Full 3D Lab Kholo' },
+  hero_cam: { en: 'AI Camera', hi: 'AI Camera' },
+
+  lib_tag: { en: '3D Biomechanics', hi: '3D Biomechanics' },
+  lib_title: { en: 'Exercise Library', hi: 'Exercise Library' },
+  lib_sub: {
+    en: 'Tap a lift to load its live 3D stage, muscle map, form fix list and a coach-approved video tutorial.',
+    hi: 'Kisi bhi lift par tap karo — live 3D stage, muscle map, form mistakes aur coach-approved video turant milega.'
+  },
+  lib_stage: { en: 'Live 3D Stage', hi: 'Live 3D Stage' },
+  lib_primary: { en: 'Primary Muscles', hi: 'Primary Muscles' },
+  lib_secondary: { en: 'Secondary Muscles', hi: 'Secondary Muscles' },
+  lib_benefits: { en: 'Key Benefits', hi: 'Key Benefits' },
+  lib_mistakes: { en: 'Common Form Mistakes', hi: 'Common Form Mistakes' },
+  lib_ai: { en: 'Check My Form with AI Camera', hi: 'AI Camera Se Form Check Karo' },
+  lib_video: { en: 'Video Tutorial', hi: 'Video Tutorial' },
+  lib_watch: { en: 'Tap to play tutorial', hi: 'Tutorial chalane ke liye tap karo' },
+  lib_ytlink: { en: 'Open on YouTube', hi: 'YouTube par kholo' },
+
+  health_tag: { en: 'Health Lab', hi: 'Health Lab' },
+  health_title: { en: 'South Asian Health Lab', hi: 'South Asian Health Lab' },
+  health_sub: {
+    en: 'Indian bodies need Indian cut-offs. We use the South Asian BMI scale (18.5–22.9 normal), waist-to-height ratio and US Navy body fat.',
+    hi: 'Indian body ke liye Indian cut-off chahiye. Hum South Asian BMI scale (18.5–22.9 normal), waist-to-height ratio aur US Navy body fat use karte hain.'
+  },
+  lbl_gender: { en: 'Gender', hi: 'Gender' },
+  opt_male: { en: 'Male', hi: 'Male' },
+  opt_female: { en: 'Female', hi: 'Female' },
+  lbl_age: { en: 'Age (years)', hi: 'Age (saal)' },
+  lbl_height: { en: 'Height', hi: 'Height' },
+  lbl_weight: { en: 'Weight (kg)', hi: 'Weight (kg)' },
+  lbl_waist: { en: 'Waist (in)', hi: 'Waist (inch)' },
+  lbl_neck: { en: 'Neck (in)', hi: 'Neck (inch)' },
+  lbl_hip: { en: 'Hip (in) — women', hi: 'Hip (inch) — women' },
+  lbl_activity: { en: 'Activity Level', hi: 'Activity Level' },
+  lbl_goal: { en: 'Goal', hi: 'Goal' },
+  lbl_calc: { en: 'Calculate My Numbers', hi: 'Mere Numbers Calculate Karo' },
+  lbl_reset: { en: 'Reset', hi: 'Reset' },
+  act_1: { en: 'Sedentary (desk job)', hi: 'Sedentary (desk job)' },
+  act_2: { en: 'Lightly active (1–2 days)', hi: 'Lightly active (1–2 din)' },
+  act_3: { en: 'Moderately active (3–4 days)', hi: 'Moderately active (3–4 din)' },
+  act_4: { en: 'Very active (5–6 days)', hi: 'Very active (5–6 din)' },
+  act_5: { en: 'Athlete (2x daily)', hi: 'Athlete (2x daily)' },
+  goal_fl: { en: 'Fat Loss', hi: 'Fat Loss' },
+  goal_lr: { en: 'Lean Recomp', hi: 'Lean Recomp' },
+  goal_mg: { en: 'Muscle Gain', hi: 'Muscle Gain' },
+
+  gauge_title: { en: 'South Asian BMI', hi: 'South Asian BMI' },
+  await: { en: 'Awaiting input', hi: 'Input ka wait' },
+  scale_normal: { en: 'Normal', hi: 'Normal' },
+  scale_over: { en: 'Overweight', hi: 'Overweight' },
+  scale_obese: { en: 'Obese', hi: 'Obese' },
+  scale_whtr: { en: 'Waist ÷ Height', hi: 'Waist ÷ Height' },
+  gauge_note: {
+    en: 'South Asian cut-offs are lower because visceral fat accumulates at a smaller waist. ICMR-NIN recommends 18.5–22.9 as the healthy band.',
+    hi: 'South Asian cut-off kam hai kyunki visceral fat chhoti waist par bhi jama hota hai. ICMR-NIN healthy band 18.5–22.9 rakhta hai.'
+  },
+
+  res_bmi: { en: 'BMI', hi: 'BMI' },
+  res_whtr: { en: 'Waist-to-Height', hi: 'Waist-to-Height' },
+  res_bf: { en: 'Body Fat', hi: 'Body Fat' },
+  res_lbm: { en: 'Lean Body Mass', hi: 'Lean Body Mass' },
+  res_bmr: { en: 'BMR', hi: 'BMR' },
+  res_tdee: { en: 'TDEE', hi: 'TDEE' },
+  res_target: { en: 'Goal Calories', hi: 'Goal Calories' },
+  res_water: { en: 'Daily Water', hi: 'Roz Ka Paani' },
+
+  cat_uw: { en: 'Underweight', hi: 'Underweight' },
+  cat_normal: { en: 'Normal', hi: 'Normal' },
+  cat_ow: { en: 'Overweight', hi: 'Overweight' },
+  cat_obese: { en: 'Obese', hi: 'Obese' },
+  whtr_good: { en: 'Healthy', hi: 'Healthy' },
+  whtr_watch: { en: 'Watch it', hi: 'Dhyan do' },
+  whtr_high: { en: 'High risk', hi: 'High risk' },
+  err_fill: { en: 'Please fill age, height and weight correctly.', hi: 'Age, height aur weight sahi bharo.' },
+  err_fill2: { en: 'Please fill waist and neck for body-fat calculation.', hi: 'Body fat ke liye waist aur neck bharo.' },
+
+  terms_title: { en: 'Decode Your Health Terms', hi: 'Health Terms Samjho' },
+  terms_sub: { en: 'Tap a card to see what it actually means for you.', hi: 'Card par tap karo aur apne liye matlab samjho.' },
+
+  chk_title: { en: 'Daily Healthy Minimums', hi: 'Roz Ke Healthy Minimums' },
+  chk_sub: {
+    en: 'Based on ICMR-NIN & WHO guidance. Tick what you already hit today.',
+    hi: 'ICMR-NIN aur WHO guidance par based. Aaj jo already kar liya, tick karo.'
+  },
+
+  diet_tag: { en: 'Nutrition', hi: 'Nutrition' },
+  diet_title: { en: 'Indian Macro & Micronutrient Planner', hi: 'Indian Macro & Micro Planner' },
+  diet_sub: {
+    en: 'Real Indian food — dal, roti, paneer, eggs, chicken. Pick your goal and preference to get a 5-meal day.',
+    hi: 'Asli Indian khana — dal, roti, paneer, egg, chicken. Goal aur preference chuno, 5-meal plan turant milega.'
+  },
+  diet_goal: { en: 'Goal', hi: 'Goal' },
+  diet_pref: { en: 'Preference', hi: 'Preference' },
+  diet_plan5: { en: 'Your 5-Meal Day', hi: 'Aapka 5-Meal Day' },
+  macro_title: { en: 'Macro Targets', hi: 'Macro Targets' },
+  micro_title: { en: 'Micronutrient Tracker', hi: 'Micronutrient Tracker' },
+  diet_wa: { en: 'Send My Report on WhatsApp', hi: 'WhatsApp Par Report Bhejo' },
+  macro_cal: { en: 'Calories', hi: 'Calories' },
+  macro_p: { en: 'Protein', hi: 'Protein' },
+  macro_c: { en: 'Carbs', hi: 'Carbs' },
+  macro_f: { en: 'Fats', hi: 'Fats' },
+  macro_fib: { en: 'Fiber', hi: 'Fiber' },
+
+  fac_tag: { en: 'The Floor', hi: 'The Floor' },
+  fac_title: { en: 'Facilities & Live Crowd', hi: 'Facilities & Live Crowd' },
+  fac_sub: {
+    en: 'Five training zones. Check peak hours before you leave home so you never wait for a rack again.',
+    hi: 'Paanch training zones. Ghar se nikalne se pehle peak hours dekh lo — rack ka wait nahi karna padega.'
+  },
+  crowd_title: { en: "Today's Crowd Level", hi: 'Aaj Ka Crowd Level' },
+  crowd_sub: { en: 'Average footfall for the selected zone (IST).', hi: 'Selected zone ka average footfall (IST).' },
+  crowd_m: { en: 'Morning', hi: 'Subah' },
+  crowd_a: { en: 'Afternoon', hi: 'Dopahar' },
+  crowd_e: { en: 'Evening', hi: 'Shaam' },
+  crowd_best: { en: 'Best time to train', hi: 'Train karne ka best time' },
+  crowd_low: { en: 'Low', hi: 'Kam' },
+  crowd_mid: { en: 'Moderate', hi: 'Medium' },
+  crowd_high: { en: 'Peak', hi: 'Peak' },
+  fac_equip: { en: 'What you get', hi: 'Kya milega' },
+
+  plans_tag: { en: 'Pricing', hi: 'Pricing' },
+  plans_title: { en: 'Transparent ₹ Membership', hi: 'Transparent ₹ Membership' },
+  plans_sub: {
+    en: 'No joining fee. No hidden charges. Every plan includes the 3D library, AI form coaching and your diet plan.',
+    hi: 'Koi joining fee nahi. Koi hidden charge nahi. Har plan me 3D library, AI form coaching aur diet plan included.'
+  },
+  plan_cta: { en: 'Join on WhatsApp', hi: 'WhatsApp Par Join Karo' },
+  plan_popular: { en: 'Best Value', hi: 'Best Value' },
+  plan_save: { en: 'Save', hi: 'Bachao' },
+  plan_permonth: { en: '/month', hi: '/month' },
+  plan_incl: { en: "What's included", hi: 'Kya included hai' },
+
+  trial_title: { en: 'Your VIP Free Trial Pass', hi: 'Aapka VIP Free Trial Pass' },
+  trial_sub: {
+    en: 'One full day of access — floor, cardio deck, InBody scan and a coach walkthrough. Zero card required.',
+    hi: 'Ek pura din access — floor, cardio deck, InBody scan aur coach walkthrough. Koi card nahi chahiye.'
+  },
+  trial_btn: { en: 'Claim My Free Pass', hi: 'Mera Free Pass Lo' },
+  trial_name_ph: { en: 'Your name', hi: 'Aapka naam' },
+  trial_phone_ph: { en: 'WhatsApp number (10 digits)', hi: 'WhatsApp number (10 digit)' },
+  trial_err: { en: 'Please enter your name and a valid 10-digit number.', hi: 'Naam aur sahi 10-digit number daalo.' },
+  pass_name: { en: 'YOUR NAME', hi: 'AAPKA NAAM' },
+  pass_valid: { en: 'Valid For', hi: 'Valid' },
+  pass_day: { en: '1 Full Day', hi: '1 Pura Din' },
+  pass_member: { en: 'Member', hi: 'Member' },
+  pass_access: { en: 'Access', hi: 'Access' },
+  pass_access_val: { en: 'All Zones + InBody', hi: 'Sab Zones + InBody' },
+
+  rev_tag: { en: 'Verified', hi: 'Verified' },
+  rev_title: { en: 'What Preet Vihar Says', hi: 'Preet Vihar Kya Kehta Hai' },
+  rev_sub: { en: '4.9★ average across 269+ Google reviews.', hi: '269+ Google reviews par 4.9★ average.' },
+
+  faq_tag: { en: 'FAQ', hi: 'FAQ' },
+  faq_title: { en: 'Questions, Answered', hi: 'Sawaal, Jawaab' },
+  faq_sub: {
+    en: 'Still stuck? WhatsApp us — we reply within minutes during open hours.',
+    hi: 'Aur kuch chahiye? WhatsApp karo — open hours me minutes me reply milta hai.'
+  },
+
+  foot_addr: { en: 'Address', hi: 'Address' },
+  foot_hours: { en: 'Hours', hi: 'Timing' },
+  foot_hours_val: { en: 'Mon–Sun · 5:00 AM – 11:00 PM IST', hi: 'Mon–Sun · 5:00 AM – 11:00 PM IST' },
+  foot_call: { en: 'Call / WhatsApp', hi: 'Call / WhatsApp' },
+  foot_wa: { en: 'WhatsApp Us', hi: 'WhatsApp Karo' },
+  foot_lab: { en: '3D Lab', hi: '3D Lab' },
+  foot_rights: { en: 'All rights reserved.', hi: 'All rights reserved.' }
+};
+
+/* =====================================================================
+   DATA — EXERCISES
+   ===================================================================== */
+const EXERCISES = [
+  {
+    id: 'squat',
+    short: { en: 'Squat', hi: 'Squat' },
+    name: { en: 'Barbell Back Squat', hi: 'Barbell Back Squat' },
+    primary: { en: 'Quadriceps · Glutes', hi: 'Quadriceps · Glutes' },
+    secondary: { en: 'Hamstrings · Core · Calves · Lower Back', hi: 'Hamstrings · Core · Calves · Lower Back' },
+    benefits: {
+      en: ['Builds total lower-body strength and dense quads', 'Improves hip & ankle mobility under real load', 'Teaches full-body bracing — carries over to every lift'],
+      hi: ['Poori lower body ki strength aur quad size badhti hai', 'Hip aur ankle mobility load ke saath improve hoti hai', 'Bracing seekhne se har lift improve hoti hai']
+    },
+    mistakes: {
+      en: ['Knees caving inward (valgus) on the way up', 'Heels lifting — weight shifting onto toes', 'Cutting depth above parallel with a rounded lower back'],
+      hi: ['Uthte waqt ghutne andar ki taraf girna', 'Heel utna — weight toes par aa jana', 'Lower back round karke half depth par rukna']
+    },
+    yt: 'aclHkVaku9U'
+  },
+  {
+    id: 'pushup',
+    short: { en: 'Push-Up', hi: 'Push-Up' },
+    name: { en: 'Standard Push-Up', hi: 'Standard Push-Up' },
+    primary: { en: 'Chest · Triceps', hi: 'Chest · Triceps' },
+    secondary: { en: 'Front Delts · Core · Serratus', hi: 'Front Delts · Core · Serratus' },
+    benefits: {
+      en: ['Builds pressing strength with zero equipment', 'Trains the core as an anti-extension brace', 'Scales from beginner to advanced instantly'],
+      hi: ['Bina kisi equipment ke pressing strength banati hai', 'Core ko anti-extension brace ki tarah train karti hai', 'Beginner se advanced tak turant scale hoti hai']
+    },
+    mistakes: {
+      en: ['Hips sagging — lower back arching', 'Elbows flaring out to 90°', 'Head dropping before the chest'],
+      hi: ['Hips girna — lower back arch hona', 'Elbows 90° tak bahar nikalna', 'Chest se pehle sar neeche jana']
+    },
+    yt: 'IODxDxX7oi4'
+  },
+  {
+    id: 'rdl',
+    short: { en: 'RDL', hi: 'RDL' },
+    name: { en: 'Romanian Deadlift', hi: 'Romanian Deadlift' },
+    primary: { en: 'Hamstrings · Glutes', hi: 'Hamstrings · Glutes' },
+    secondary: { en: 'Lower Back · Core · Forearms', hi: 'Lower Back · Core · Forearms' },
+    benefits: {
+      en: ['Best hip-hinge builder for hamstring length', 'Bulletproofs the lower back with spine-neutral loading', 'Directly improves sprint speed and deadlift numbers'],
+      hi: ['Hamstring length ke liye best hip-hinge movement', 'Neutral spine load se lower back strong hota hai', 'Sprint speed aur deadlift number improve hote hain']
+    },
+    mistakes: {
+      en: ['Rounding the lower back at the bottom', 'Bending knees too much — becomes a squat', 'Bar drifting away from the shins'],
+      hi: ['Neeche jaate waqt lower back round karna', 'Ghutne zyada modna — squat ban jaata hai', 'Bar ka shins se door jaana']
+    },
+    yt: 'JCXUYuzwNrM'
+  },
+  {
+    id: 'bench',
+    short: { en: 'Bench Press', hi: 'Bench Press' },
+    name: { en: 'Barbell Bench Press', hi: 'Barbell Bench Press' },
+    primary: { en: 'Pectorals · Triceps', hi: 'Pectorals · Triceps' },
+    secondary: { en: 'Front Delts · Rotator Cuff', hi: 'Front Delts · Rotator Cuff' },
+    benefits: {
+      en: ['The gold-standard upper-body strength lift', 'Builds visible chest mass and pressing power', 'Retracts the shoulder blades — safer shoulders'],
+      hi: ['Upper body strength ka gold-standard lift', 'Chest mass aur pressing power dono badhti hai', 'Shoulder blades retract karke shoulders safe rehte hain']
+    },
+    mistakes: {
+      en: ['Bouncing the bar off the chest', 'Flaring elbows straight out to the sides', 'Lifting the hips off the bench for leverage'],
+      hi: ['Bar ko chest par bounce karna', 'Elbows ko seedha bahar flare karna', 'Leverage ke liye hips bench se uthana']
+    },
+    yt: 'rT7DgCr-3pg'
+  },
+  {
+    id: 'latpulldown',
+    short: { en: 'Lat Pulldown', hi: 'Lat Pulldown' },
+    name: { en: 'Lat Pulldown', hi: 'Lat Pulldown' },
+    primary: { en: 'Latissimus Dorsi', hi: 'Latissimus Dorsi' },
+    secondary: { en: 'Biceps · Rhomboids · Rear Delts', hi: 'Biceps · Rhomboids · Rear Delts' },
+    benefits: {
+      en: ['Builds the V-taper width of the back', 'Perfect pull-up progression for beginners', 'Low spinal load — great on heavy-leg days'],
+      hi: ['Back ki V-taper width banati hai', 'Beginners ke liye perfect pull-up progression', 'Spine par load kam — leg day ke baad bhi safe']
+    },
+    mistakes: {
+      en: ['Leaning back and using momentum', 'Pulling the bar behind the neck', 'Shrugging the shoulders up instead of down'],
+      hi: ['Peeche jhuk kar momentum use karna', 'Bar ko gardan ke peeche kheench na', 'Shoulders ko neeche ke bajaye upar shrug karna']
+    },
+    yt: 'CAwf7n6Luuc'
+  },
+  {
+    id: 'plank',
+    short: { en: 'Plank', hi: 'Plank' },
+    name: { en: 'Front Plank', hi: 'Front Plank' },
+    primary: { en: 'Rectus Abdominis · Transverse Abdominis', hi: 'Rectus Abdominis · Transverse Abdominis' },
+    secondary: { en: 'Glutes · Shoulders · Hip Flexors', hi: 'Glutes · Shoulders · Hip Flexors' },
+    benefits: {
+      en: ['Trains deep core stability, not just surface abs', 'Protects the lower back during heavy lifts', 'Zero equipment, zero impact — anywhere, anytime'],
+      hi: ['Surface abs nahi, deep core stability train hoti hai', 'Heavy lifts ke dauraan lower back protect hota hai', 'Na equipment, na impact — kahin bhi, kabhi bhi']
+    },
+    mistakes: {
+      en: ['Hips sagging or piking upward', 'Holding the breath instead of breathing', 'Head craning up to look forward'],
+      hi: ['Hips girna ya upar utna', 'Saans rokna — breathe nahi karna', 'Aage dekhne ke liye gardan upar uthana']
+    },
+    yt: 'ASdvN_XEl_c'
+  }
+];
+
+/* =====================================================================
+   DATA — HEALTH TERMS
+   ===================================================================== */
+const HEALTH_TERMS = [
+  {
+    icon: '🫁',
+    name: { en: 'VO₂ Max', hi: 'VO₂ Max' },
+    short: { en: 'How much oxygen your body can actually use', hi: 'Body kitni oxygen use kar sakti hai' },
+    detail: {
+      en: 'The single strongest predictor of long-term heart health and all-cause mortality. For an average Indian adult, 35–45 ml/kg/min is a solid target; athletes push 55+.',
+      hi: 'Long-term heart health aur life expectancy ka sabse strong predictor. Average Indian adult ke liye 35–45 ml/kg/min achha target hai; athletes 55+ tak jaate hain.'
+    },
+    target: { en: 'Target: 40+ ml/kg/min', hi: 'Target: 40+ ml/kg/min' }
+  },
+  {
+    icon: '❤️',
+    name: { en: 'Resting Heart Rate', hi: 'Resting Heart Rate' },
+    short: { en: 'Beats per minute at complete rest', hi: 'Aaram ki halat me heartbeats per minute' },
+    detail: {
+      en: 'Measure it first thing in the morning. 60–70 bpm is average, under 60 suggests good aerobic fitness. A sudden jump of 7+ bpm usually means poor sleep, stress or illness.',
+      hi: 'Subah bistar se uth kar naapo. 60–70 bpm average hai, 60 se kam achhi aerobic fitness batata hai. Achanak 7+ bpm badhna sleep, stress ya bimari ka signal hai.'
+    },
+    target: { en: 'Target: 55–70 bpm', hi: 'Target: 55–70 bpm' }
+  },
+  {
+    icon: '🚶',
+    name: { en: 'NEAT', hi: 'NEAT' },
+    short: { en: 'Non-Exercise Activity Thermogenesis', hi: 'Non-Exercise Activity Thermogenesis' },
+    detail: {
+      en: 'Every calorie you burn walking to the market, standing, fidgeting and taking the stairs. NEAT can swing your daily burn by 400–800 kcal — more than most gym sessions.',
+      hi: 'Market tak chalna, khade rehna, fidgeting aur stairs — in sab se burn hone wali calories. NEAT aapka daily burn 400–800 kcal tak badal sakta hai — gym session se bhi zyada.'
+    },
+    target: { en: 'Target: 8,000–10,000 steps', hi: 'Target: 8,000–10,000 steps' }
+  },
+  {
+    icon: '🫄',
+    name: { en: 'Visceral Fat', hi: 'Visceral Fat' },
+    short: { en: 'The dangerous fat around your organs', hi: 'Organs ke aas-paas ki khatarnak charbi' },
+    detail: {
+      en: 'Subcutaneous fat sits under the skin; visceral fat wraps your liver and pancreas and drives insulin resistance. South Asians store it at a lower BMI — which is why our cut-offs are stricter.',
+      hi: 'Subcutaneous fat skin ke neeche hota hai; visceral fat liver aur pancreas ko gher leta hai aur insulin resistance badhata hai. South Asians me ye kam BMI par bhi jama hota hai — isliye cut-off strict hai.'
+    },
+    target: { en: 'Target: Visceral fat level 1–9', hi: 'Target: Visceral fat level 1–9' }
+  },
+  {
+    icon: '⏳',
+    name: { en: 'Metabolic Age', hi: 'Metabolic Age' },
+    short: { en: 'Your body age vs your real age', hi: 'Body ki age vs asli age' },
+    detail: {
+      en: 'Calculated from your BMR compared to the average BMR of your chronological age. A metabolic age 5 years below your real age means your muscle-to-fat ratio is genuinely working for you.',
+      hi: 'Aapke BMR ko aapki age ke average BMR se compare karke nikala jaata hai. Agar metabolic age asli age se 5 saal kam hai, to muscle-to-fat ratio sach me kaam kar raha hai.'
+    },
+    target: { en: 'Target: ≤ your real age', hi: 'Target: asli age se kam ya barabar' }
+  },
+  {
+    icon: '📈',
+    name: { en: 'Progressive Overload', hi: 'Progressive Overload' },
+    short: { en: 'The only law of getting stronger', hi: 'Strong banne ka ek hi rule' },
+    detail: {
+      en: 'Add a little more weight, one more rep, one more set, or better control every week. Without progressive overload the body has zero reason to adapt — this is where 90% of plateaus come from.',
+      hi: 'Har hafte thoda zyada weight, ek extra rep, ek extra set ya better control. Progressive overload ke bina body ko adapt karne ki koi wajah nahi — 90% plateau yahin se aata hai.'
+    },
+    target: { en: 'Target: +2.5% load / week', hi: 'Target: +2.5% load / week' }
+  }
+];
+
+/* =====================================================================
+   DATA — DAILY HEALTHY MINIMUMS
+   ===================================================================== */
+const CHECKLIST = [
+  { id: 'sleep', icon: '😴', label: { en: '7–9 hours of sleep', hi: '7–9 ghante ki neend' }, note: { en: 'Consistent sleep & wake times', hi: 'Roz same time par sona–uthna' } },
+  { id: 'steps', icon: '👟', label: { en: '8,000–10,000 steps', hi: '8,000–10,000 steps' }, note: { en: 'NEAT beats extra cardio', hi: 'NEAT extra cardio se better' } },
+  { id: 'cardio', icon: '🏃', label: { en: '150 min cardio / week', hi: '150 min cardio / hafta' }, note: { en: 'WHO moderate-intensity minimum', hi: 'WHO moderate-intensity minimum' } },
+  { id: 'strength', icon: '🏋️', label: { en: '2+ strength sessions / week', hi: '2+ strength sessions / hafta' }, note: { en: 'All major muscle groups', hi: 'Saare major muscle groups' } },
+  { id: 'water', icon: '💧', label: { en: '2.5–3.5 L water', hi: '2.5–3.5 L paani' }, note: { en: 'More in Delhi summers', hi: 'Delhi ki garmi me zyada' } },
+  { id: 'protein', icon: '🥛', label: { en: '1.2–1.6 g protein / kg', hi: '1.2–1.6 g protein / kg' }, note: { en: 'Dal, paneer, egg, chicken', hi: 'Dal, paneer, egg, chicken' } },
+  { id: 'fiber', icon: '🥗', label: { en: '25–30 g fiber + <5 g salt', hi: '25–30 g fiber + <5 g namak' }, note: { en: 'ICMR-NIN daily ceiling', hi: 'ICMR-NIN daily limit' } }
+];
+
+/* =====================================================================
+   DATA — DIET
+   ===================================================================== */
+const DIET_GOALS = [
+  { id: 'fl', label: { en: 'Fat Loss', hi: 'Fat Loss' } },
+  { id: 'mg', label: { en: 'Muscle Gain', hi: 'Muscle Gain' } },
+  { id: 'lr', label: { en: 'Lean Recomp', hi: 'Lean Recomp' } }
+];
+
+const DIET_PREFS = [
+  { id: 'veg', label: { en: 'Indian Veg', hi: 'Indian Veg' } },
+  { id: 'egg', label: { en: 'Eggetarian', hi: 'Eggetarian' } },
+  { id: 'nonveg', label: { en: 'Non-Veg', hi: 'Non-Veg' } }
+];
+
+const DIET_TARGETS = {
+  fl: { kcal: 1650, protein: 135, carbs: 150, fats: 45, fiber: 32 },
+  mg: { kcal: 2750, protein: 165, carbs: 320, fats: 72, fiber: 38 },
+  lr: { kcal: 2100, protein: 150, carbs: 210, fats: 58, fiber: 35 }
+};
+
+const MEALS = {
+  veg: [
+    { time: '6:30 AM', name: { en: 'Pre-Workout', hi: 'Pre-Workout' }, items: { en: '1 banana + 6 soaked almonds + black coffee', hi: '1 kela + 6 bhige badam + black coffee' }, kcal: 180 },
+    { time: '9:00 AM', name: { en: 'Breakfast', hi: 'Breakfast' }, items: { en: '2 moong dal chilla + mint chutney + 1 glass toned milk', hi: '2 moong dal chilla + pudina chutney + 1 glass toned doodh' }, kcal: 420 },
+    { time: '1:00 PM', name: { en: 'Lunch', hi: 'Lunch' }, items: { en: '1 katori rajma + 2 multigrain roti + salad + 1 katori curd', hi: '1 katori rajma + 2 multigrain roti + salad + 1 katori dahi' }, kcal: 560 },
+    { time: '5:00 PM', name: { en: 'Evening Snack', hi: 'Shaam ka Snack' }, items: { en: '1 bowl roasted chana + green tea + 50 g paneer cubes', hi: '1 bowl bhuna chana + green tea + 50 g paneer' }, kcal: 240 },
+    { time: '8:30 PM', name: { en: 'Dinner', hi: 'Dinner' }, items: { en: 'Paneer bhurji (100 g) + 1 roti + sautéed veggies', hi: 'Paneer bhurji (100 g) + 1 roti + sautéed sabzi' }, kcal: 430 }
+  ],
+  egg: [
+    { time: '6:30 AM', name: { en: 'Pre-Workout', hi: 'Pre-Workout' }, items: { en: '1 banana + 6 almonds + black coffee', hi: '1 kela + 6 badam + black coffee' }, kcal: 170 },
+    { time: '9:00 AM', name: { en: 'Breakfast', hi: 'Breakfast' }, items: { en: '3 egg whites + 1 whole egg omelette + 2 brown bread', hi: '3 egg white + 1 whole egg omelette + 2 brown bread' }, kcal: 400 },
+    { time: '1:00 PM', name: { en: 'Lunch', hi: 'Lunch' }, items: { en: '2 roti + chana/paneer curry + salad + curd', hi: '2 roti + chana/paneer curry + salad + dahi' }, kcal: 580 },
+    { time: '5:00 PM', name: { en: 'Evening Snack', hi: 'Shaam ka Snack' }, items: { en: '2 boiled eggs + roasted chana + green tea', hi: '2 uble ande + bhuna chana + green tea' }, kcal: 260 },
+    { time: '8:30 PM', name: { en: 'Dinner', hi: 'Dinner' }, items: { en: 'Egg bhurji (3 eggs) + 1 katori dal + sautéed veggies', hi: 'Egg bhurji (3 ande) + 1 katori dal + sautéed sabzi' }, kcal: 450 }
+  ],
+  nonveg: [
+    { time: '6:30 AM', name: { en: 'Pre-Workout', hi: 'Pre-Workout' }, items: { en: '1 banana + black coffee + 5 almonds', hi: '1 kela + black coffee + 5 badam' }, kcal: 165 },
+    { time: '9:00 AM', name: { en: 'Breakfast', hi: 'Breakfast' }, items: { en: '3 egg omelette + 2 brown bread + 1 glass toned milk', hi: '3 ande ka omelette + 2 brown bread + 1 glass toned doodh' }, kcal: 450 },
+    { time: '1:00 PM', name: { en: 'Lunch', hi: 'Lunch' }, items: { en: '150 g grilled chicken + 1 cup rice + salad + curd', hi: '150 g grilled chicken + 1 cup chawal + salad + dahi' }, kcal: 620 },
+    { time: '5:00 PM', name: { en: 'Evening Snack', hi: 'Shaam ka Snack' }, items: { en: '100 g chicken tikka or 2 boiled eggs + green tea', hi: '100 g chicken tikka ya 2 uble ande + green tea' }, kcal: 250 },
+    { time: '8:30 PM', name: { en: 'Dinner', hi: 'Dinner' }, items: { en: 'Fish/chicken curry + 2 roti + sautéed veggies', hi: 'Fish/chicken curry + 2 roti + sautéed sabzi' }, kcal: 500 }
+  ]
+};
+
+const MICROS = [
+  { key: 'd3', name: { en: 'Vitamin D3', hi: 'Vitamin D3' }, target: '600–800 IU', status: { veg: 'low', egg: 'low', nonveg: 'watch' }, tip: { en: '15 min morning sun + fortified milk', hi: '15 min subah ki dhoop + fortified doodh' } },
+  { key: 'b12', name: { en: 'Vitamin B12', hi: 'Vitamin B12' }, target: '2.2 mcg', status: { veg: 'low', egg: 'watch', nonveg: 'ok' }, tip: { en: 'Supplement if pure veg — non-negotiable', hi: 'Pure veg ho to supplement zaroori hai' } },
+  { key: 'iron', name: { en: 'Iron', hi: 'Iron' }, target: '17–21 mg', status: { veg: 'watch', egg: 'watch', nonveg: 'ok' }, tip: { en: 'Pair dal with amla/lemon for absorption', hi: 'Dal ke saath amla/nimbu lo — absorption badhega' } },
+  { key: 'calcium', name: { en: 'Calcium', hi: 'Calcium' }, target: '1000 mg', status: { veg: 'ok', egg: 'ok', nonveg: 'ok' }, tip: { en: 'Dahi, paneer, ragi, til', hi: 'Dahi, paneer, ragi, til' } },
+  { key: 'magnesium', name: { en: 'Magnesium', hi: 'Magnesium' }, target: '340–400 mg', status: { veg: 'watch', egg: 'watch', nonveg: 'watch' }, tip: { en: 'Pumpkin seeds, spinach, peanuts', hi: 'Pumpkin seeds, palak, moongfali' } },
+  { key: 'zinc', name: { en: 'Zinc', hi: 'Zinc' }, target: '11–14 mg', status: { veg: 'low', egg: 'watch', nonveg: 'ok' }, tip: { en: 'Chana, cashew, chicken, eggs', hi: 'Chana, kaju, chicken, ande' } },
+  { key: 'omega', name: { en: 'Omega-3', hi: 'Omega-3' }, target: '1.6 g ALA', status: { veg: 'watch', egg: 'watch', nonveg: 'ok' }, tip: { en: 'Flax seeds, walnuts, or fish 2x/week', hi: 'Flax seeds, akhrot, ya hafte me 2 baar fish' } }
+];
+
+/* =====================================================================
+   DATA — FACILITIES
+   ===================================================================== */
+const ZONES = [
+  {
+    id: 'strength',
+    name: { en: 'Strength & Free Weights', hi: 'Strength & Free Weights' },
+    desc: {
+      en: 'Four power racks, calibrated plates, deadlift platforms and a full dumbbell line up to 50 kg. This is where the real work happens.',
+      hi: 'Chaar power racks, calibrated plates, deadlift platform aur 50 kg tak dumbbell line. Asli mehnat yahin hoti hai.'
+    },
+    tags: { en: ['4 Power Racks', 'Deadlift Platforms', 'Dumbbells to 50 kg', 'Calibrated Plates', 'Olympic Bars'], hi: ['4 Power Racks', 'Deadlift Platform', 'Dumbbell 50 kg tak', 'Calibrated Plates', 'Olympic Bars'] },
+    crowd: { morning: 65, afternoon: 30, evening: 92 }
+  },
+  {
+    id: 'cardio',
+    name: { en: 'Cardio Deck', hi: 'Cardio Deck' },
+    desc: {
+      en: 'Treadmills, ellipticals, assault bikes, rowers and stair climbers — all facing the window wall with proper ventilation.',
+      hi: 'Treadmill, elliptical, assault bike, rower aur stair climber — sab window side, achhi ventilation ke saath.'
+    },
+    tags: { en: ['6 Treadmills', '2 Rowers', '2 Assault Bikes', 'Stair Climber', 'Heart-Rate Sync'], hi: ['6 Treadmill', '2 Rower', '2 Assault Bike', 'Stair Climber', 'Heart-Rate Sync'] },
+    crowd: { morning: 70, afternoon: 40, evening: 80 }
+  },
+  {
+    id: 'functional',
+    name: { en: 'Functional Turf', hi: 'Functional Turf' },
+    desc: {
+      en: 'A 30-ft turf strip for sled pushes, farmer carries, battle ropes and mobility work. Marked lanes for conditioning circuits.',
+      hi: '30-ft turf strip — sled push, farmer carry, battle rope aur mobility ke liye. Conditioning circuits ke liye marked lanes.'
+    },
+    tags: { en: ['30 ft Turf', 'Sled Track', 'Battle Ropes', 'Kettlebells', 'Plyo Boxes'], hi: ['30 ft Turf', 'Sled Track', 'Battle Rope', 'Kettlebell', 'Plyo Box'] },
+    crowd: { morning: 45, afternoon: 25, evening: 88 }
+  },
+  {
+    id: 'recovery',
+    name: { en: 'Recovery & Locker', hi: 'Recovery & Locker' },
+    desc: {
+      en: 'Separate changing rooms, digital lockers, showers with hot water, foam rollers, massage guns and a stretch corner.',
+      hi: 'Alag changing rooms, digital lockers, garam paani ke showers, foam roller, massage gun aur stretch corner.'
+    },
+    tags: { en: ['Digital Lockers', 'Hot Showers', 'Foam Rollers', 'Massage Guns', 'Stretch Zone'], hi: ['Digital Locker', 'Hot Shower', 'Foam Roller', 'Massage Gun', 'Stretch Zone'] },
+    crowd: { morning: 35, afternoon: 20, evening: 75 }
+  },
+  {
+    id: 'inbody',
+    name: { en: 'InBody Scan', hi: 'InBody Scan' },
+    desc: {
+      en: 'Clinical-grade body composition scanning every 4 weeks — visceral fat, segmental muscle balance, metabolic rate and body-age trend.',
+      hi: 'Har 4 hafte me clinical-grade body composition scan — visceral fat, segmental muscle balance, metabolic rate aur body-age trend.'
+    },
+    tags: { en: ['InBody 570', '4-Weekly Scans', 'Visceral Fat Index', 'Segmental Analysis', 'Progress Reports'], hi: ['InBody 570', 'Har 4 hafte scan', 'Visceral Fat Index', 'Segmental Analysis', 'Progress Reports'] },
+    crowd: { morning: 25, afternoon: 45, evening: 55 }
+  }
+];
+
+/* =====================================================================
+   DATA — PLANS
+   ===================================================================== */
+const PLANS = [
+  {
+    id: '1m', label: { en: '1 Month', hi: '1 Mahina' }, price: 2499, mrp: 3500, popular: false,
+    features: {
+      en: ['Full gym floor access', '3D exercise library', '1 InBody scan', 'Basic diet plan'],
+      hi: ['Poora gym floor access', '3D exercise library', '1 InBody scan', 'Basic diet plan']
+    }
+  },
+  {
+    id: '3m', label: { en: '3 Months', hi: '3 Mahine' }, price: 6499, mrp: 9000, popular: false,
+    features: {
+      en: ['Everything in 1 Month', '2 InBody scans', 'AI form coaching', 'Custom macro plan', '1 PT session / month'],
+      hi: ['1 Month ka sab kuch', '2 InBody scan', 'AI form coaching', 'Custom macro plan', '1 PT session / month']
+    }
+  },
+  {
+    id: '6m', label: { en: '6 Months', hi: '6 Mahine' }, price: 10999, mrp: 18000, popular: false,
+    features: {
+      en: ['Everything in 3 Months', '4 InBody scans', 'Monthly diet revision', '2 PT sessions / month', 'Priority class booking'],
+      hi: ['3 Months ka sab kuch', '4 InBody scan', 'Har mahine diet revision', '2 PT session / month', 'Priority class booking']
+    }
+  },
+  {
+    id: '12m', label: { en: '12 Months', hi: '12 Mahine' }, price: 17999, mrp: 30000, popular: true,
+    features: {
+      en: ['Everything in 6 Months', '12 InBody scans', 'Quarterly coach review', '4 PT sessions / month', 'Free guest passes × 4'],
+      hi: ['6 Months ka sab kuch', '12 InBody scan', 'Quarterly coach review', '4 PT session / month', 'Free guest pass × 4']
+    }
+  }
+];
+
+/* =====================================================================
+   DATA — REVIEWS
+   ===================================================================== */
+const REVIEWS = [
+  {
+    name: 'Rahul Sharma', meta: 'Google · Local Guide', stars: 5,
+    text: {
+      en: 'The 3D exercise library is genuinely useful — I finally understood why my lower back hurt during deadlifts. Coaches fixed my hinge in one session.',
+      hi: '3D exercise library sach me kaam ki hai — samajh aaya deadlift me lower back kyun dard karta tha. Coach ne ek session me hinge fix kar diya.'
+    }
+  },
+  {
+    name: 'Priya Verma', meta: 'Google · Verified', stars: 5,
+    text: {
+      en: 'Lost 9 kg in 5 months. The South Asian BMI scale made way more sense than generic calculators. Diet plan uses normal ghar ka khana.',
+      hi: '5 mahine me 9 kg kam kiya. South Asian BMI scale generic calculator se zyada samajh aaya. Diet plan me normal ghar ka khana hai.'
+    }
+  },
+  {
+    name: 'Aman Gupta', meta: 'Google · Verified', stars: 5,
+    text: {
+      en: 'Peak hours are packed but the crowd meter on the site is accurate. I shifted to 2 PM and never wait for a rack now.',
+      hi: 'Peak hours me bheed hoti hai par site ka crowd meter sahi hai. Main 2 baje shift ho gaya, ab rack ka wait nahi karna padta.'
+    }
+  },
+  {
+    name: 'Sneha Rathi', meta: 'Google · Local Guide', stars: 5,
+    text: {
+      en: 'AI form check saved my squat. It flagged my knees caving in before a coach even saw me. Very underrated feature.',
+      hi: 'AI form check ne mera squat bacha liya. Coach ke dekhne se pehle hi ghutne andar jaane ka issue pakad liya. Bahut underrated feature.'
+    }
+  },
+  {
+    name: 'Vikas Chauhan', meta: 'Google · Verified', stars: 5,
+    text: {
+      en: 'Cleanest gym in Preet Vihar. Equipment is well maintained, showers are hot, and the InBody scan every month keeps me honest.',
+      hi: 'Preet Vihar ka sabse clean gym. Equipment maintained hai, shower me garam paani aata hai, aur har mahine InBody scan sach batata hai.'
+    }
+  },
+  {
+    name: 'Fatima Khan', meta: 'Google · Verified', stars: 5,
+    text: {
+      en: 'As a woman I felt comfortable from day one. Separate changing area, and trainers actually correct your form instead of staring at their phones.',
+      hi: 'Ek ladki ke liye pehle din se comfortable feel hua. Alag changing area, aur trainers phone nahi dekhte — form actually correct karte hain.'
+    }
+  }
+];
+
+/* =====================================================================
+   DATA — FAQ
+   ===================================================================== */
+const FAQS = [
+  {
+    q: { en: 'Is the free trial really free?', hi: 'Free trial sach me free hai?' },
+    a: {
+      en: 'Yes. One full day of access to every zone, one InBody scan and a coach walkthrough. No card, no deposit, no auto-enrolment.',
+      hi: 'Haan. Ek pura din sab zones ka access, ek InBody scan aur coach walkthrough. Na card, na deposit, na auto-enrolment.'
+    }
+  },
+  {
+    q: { en: 'What is the AI Form Coach?', hi: 'AI Form Coach kya hai?' },
+    a: {
+      en: 'It is a browser-based camera tool that watches your lift in real time and flags form errors — knee valgus, rounded back, shallow depth — before they turn into injuries. No app download needed.',
+      hi: 'Ye browser-based camera tool hai jo aapki lift real time me dekhta hai aur form errors — knee valgus, rounded back, shallow depth — injury banne se pehle pakad leta hai. Koi app download nahi.'
+    }
+  },
+  {
+    q: { en: 'Why is the BMI scale different from the standard one?', hi: 'BMI scale standard se alag kyun hai?' },
+    a: {
+      en: 'South Asians develop visceral fat and insulin resistance at a lower BMI. ICMR-NIN therefore uses 18.5–22.9 as normal, with 23+ already flagged as overweight.',
+      hi: 'South Asians kam BMI par hi visceral fat aur insulin resistance develop kar lete hain. Isliye ICMR-NIN 18.5–22.9 ko normal maanta hai, aur 23+ overweight hai.'
+    }
+  },
+  {
+    q: { en: 'Are personal trainers included in the membership?', hi: 'Personal trainer membership me included hai?' },
+    a: {
+      en: 'Floor coaching is always free. Dedicated PT sessions are bundled into the 3M, 6M and 12M plans — 1, 2 and 4 sessions per month respectively.',
+      hi: 'Floor coaching hamesha free hai. Dedicated PT sessions 3M, 6M aur 12M plans me hain — respectively 1, 2 aur 4 sessions per month.'
+    }
+  },
+  {
+    q: { en: 'Do you have separate changing rooms for women?', hi: 'Ladies ke liye alag changing room hai?' },
+    a: {
+      en: 'Yes — fully separate changing rooms, washrooms and shower stalls, plus dedicated female trainer hours in the afternoon.',
+      hi: 'Haan — alag changing room, washroom aur shower stalls, aur dopahar me dedicated female trainer hours.'
+    }
+  },
+  {
+    q: { en: 'Can I freeze my membership if I travel?', hi: 'Travel ke waqt membership freeze ho sakti hai?' },
+    a: {
+      en: 'Yes. 6M and 12M plans include up to 15 and 30 days of freeze respectively, with prior WhatsApp intimation.',
+      hi: 'Haan. 6M aur 12M plans me respectively 15 aur 30 din tak freeze milta hai, pehle WhatsApp par batana hoga.'
+    }
+  }
+];
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const state = {
+  lang: 'en',
+  ex: 'squat',
+  zone: 'strength',
+  dietGoal: 'fl',
+  dietPref: 'veg',
+  health: null,
+  checked: new Set(),
+  faqOpen: new Set([0])
+};
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const L = (o) => (o && typeof o === 'object' ? (o[state.lang] != null ? o[state.lang] : o.en) : o || '');
+const num = (id) => parseFloat(($(id) && $(id).value) || '');
+const val = (id) => ($(id) ? $(id).value : '');
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const waLink = (msg) => GYM_CONFIG.waBase + encodeURIComponent(msg);
+
+/* =====================================================================
+   IST OPEN / CLOSED
+   ===================================================================== */
+function updateOpenBadge() {
+  let hour = 12, minute = 0;
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(new Date());
+    const h = parts.find(p => p.type === 'hour');
+    const m = parts.find(p => p.type === 'minute');
+    hour = parseInt(h ? h.value : '12', 10);
+    minute = parseInt(m ? m.value : '0', 10);
+  } catch (e) {
+    const d = new Date();
+    hour = d.getHours(); minute = d.getMinutes();
+  }
+
+  const isOpen = hour >= GYM_CONFIG.openHour && hour < GYM_CONFIG.closeHour;
+  const badge = $('openBadge'), dot = $('openDot'), txt = $('openText');
+
+  const timeStr = String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0') + ' IST';
+
+  if (isOpen) {
+    badge.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200';
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+    txt.textContent = L(I18N.badge_open) + ' · ' + timeStr;
+  } else {
+    badge.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200';
+    dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+    txt.textContent = L(I18N.badge_closed) + ' · ' + timeStr;
+  }
+}
+
+/* =====================================================================
+   LANGUAGE
+   ===================================================================== */
+function applyStaticI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const v = I18N[key];
+    if (v) el.textContent = L(v);
+  });
+  document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const active = btn.dataset.lang === state.lang;
+    btn.className = 'lang-btn px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap ' +
+      (active ? 'bg-charcoal text-white shadow-sm' : 'text-slate-500 hover:text-charcoal');
+  });
+
+  document.querySelectorAll('.goal-pill').forEach(b => { /* handled in render */ });
+  updateOpenBadge();
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  applyStaticI18n();
+  renderAll();
+}
+
+/* =====================================================================
+   RENDER — EXERCISE LIBRARY
+   ===================================================================== */
+function renderLibrary() {
+  const ex = EXERCISES.find(e => e.id === state.ex) || EXERCISES[0];
+
+  const frame = $('lib3dFrame');
+  const want = 'lab3d.html?embed=1&ex=' + ex.id;
+  if (frame && frame.getAttribute('src') !== want) frame.src = want;
+
+  // Pills
+  $('libPills').innerHTML = EXERCISES.map(e => {
+    const active = e.id === ex.id;
+    const cls = active
+      ? 'bg-athletic text-white border-athletic shadow-md shadow-orange-200'
+      : 'bg-white text-slate-600 border-slate-200 hover:border-athletic hover:text-athletic';
+    return '<button data-ex="' + e.id + '" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition ' + cls + '">' + L(e.short) + '</button>';
+  }).join('');
+
+  $('libPills').querySelectorAll('[data-ex]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.ex = btn.dataset.ex;
+      renderLibrary();
+      renderDiet(); // keep diet unaffected but safe
+    });
+  });
+
+  // Details
+  const benefits = (ex.benefits[state.lang] || ex.benefits.en);
+  const mistakes = (ex.mistakes[state.lang] || ex.mistakes.en);
+
+  $('libDetails').innerHTML = ''
+    + '<div class="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">'
+    +   '<div class="text-[10px] font-extrabold uppercase tracking-widest text-athletic">' + L(ex.short) + '</div>'
+    +   '<h3 class="mt-1 text-lg sm:text-xl font-black leading-tight">' + L(ex.name) + '</h3>'
+    +   '<div class="mt-3 grid grid-cols-1 gap-2">'
+    +     '<div class="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2">'
+    +       '<div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">' + L(I18N.lib_primary) + '</div>'
+    +       '<div class="text-xs sm:text-sm font-extrabold text-charcoal mt-0.5">' + L(ex.primary) + '</div>'
+    +     '</div>'
+    +     '<div class="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2">'
+    +       '<div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">' + L(I18N.lib_secondary) + '</div>'
+    +       '<div class="text-xs sm:text-sm font-extrabold text-charcoal mt-0.5">' + L(ex.secondary) + '</div>'
+    +     '</div>'
+    +   '</div>'
+    +   '<div class="mt-3">'
+    +     '<div class="text-[10px] font-extrabold uppercase tracking-widest text-wa">' + L(I18N.lib_benefits) + '</div>'
+    +     '<ul class="mt-1.5 space-y-1">'
+    +       benefits.map(b => '<li class="flex gap-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed"><span class="text-wa font-black">✓</span><span>' + b + '</span></li>').join('')
+    +     '</ul>'
+    +   '</div>'
+    +   '<div class="mt-3">'
+    +     '<div class="text-[10px] font-extrabold uppercase tracking-widest text-red-500">' + L(I18N.lib_mistakes) + '</div>'
+    +     '<ul class="mt-1.5 space-y-1">'
+    +       mistakes.map(b => '<li class="flex gap-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed"><span class="text-red-500 font-black">✕</span><span>' + b + '</span></li>').join('')
+    +     '</ul>'
+    +   '</div>'
+    +   '<a href="posture.html" class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-athletic px-4 py-3 text-xs sm:text-sm font-extrabold text-white hover:bg-orange-700 transition">'
+    +     '<span>📷</span><span>' + L(I18N.lib_ai) + '</span>'
+    +   '</a>'
+    + '</div>'
+    + '<div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm">'
+    +   '<div class="px-4 pt-4 pb-2 flex items-center justify-between">'
+    +     '<div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">' + L(I18N.lib_video) + '</div>'
+    +     '<a href="https://www.youtube.com/watch?v=' + ex.yt + '" target="_blank" rel="noopener" class="text-[10px] font-extrabold text-athletic hover:underline">' + L(I18N.lib_ytlink) + ' ↗</a>'
+    +   '</div>'
+    +   '<button id="ytPlay" class="relative block w-full aspect-video bg-slate-900 group">'
+    +     '<img src="https://i.ytimg.com/vi/' + ex.yt + '/hqdefault.jpg" alt="Tutorial thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition" loading="lazy" />'
+    +     '<span class="absolute inset-0 grid place-items-center">'
+    +       '<span class="grid place-items-center w-14 h-14 rounded-full bg-athletic text-white text-xl shadow-lg group-hover:scale-110 transition">▶</span>'
+    +     '</span>'
+    +     '<span class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-3 py-2 text-left text-[11px] font-bold text-white">' + L(I18N.lib_watch) + '</span>'
+    +   '</button>'
+    + '</div>';
+
+  const ytBtn = $('ytPlay');
+  if (ytBtn) {
+    ytBtn.addEventListener('click', () => {
+      const wrap = ytBtn.parentElement;
+      const holder = document.createElement('div');
+      holder.className = 'aspect-video';
+      holder.innerHTML = '<iframe class="w-full h-full border-0" src="https://www.youtube-nocookie.com/embed/' + ex.yt + '?autoplay=1&rel=0" title="Exercise tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      wrap.replaceChild(holder, ytBtn);
+    });
+  }
+}
+
+/* =====================================================================
+   RENDER — HEALTH TERMS + CHECKLIST
+   ===================================================================== */
+function renderTerms() {
+  $('termsGrid').innerHTML = HEALTH_TERMS.map((t, i) => {
+    const open = state['term_' + i];
+    return '<div class="term-card rounded-2xl bg-white border border-slate-200 p-4 shadow-sm ' + (open ? 'ring-2 ring-athletic/30' : '') + '">'
+      + '<button data-term="' + i + '" class="w-full text-left">'
+      +   '<div class="flex items-start gap-2.5">'
+      +     '<span class="text-xl leading-none">' + t.icon + '</span>'
+      +     '<div class="min-w-0 flex-1">'
+      +       '<div class="text-sm font-black text-charcoal">' + L(t.name) + '</div>'
+      +       '<div class="text-[11px] text-slate-500 font-semibold mt-0.5 leading-snug">' + L(t.short) + '</div>'
+      +     '</div>'
+      +     '<span class="text-slate-400 font-black text-sm shrink-0">' + (open ? '−' : '+') + '</span>'
+      +   '</div>'
+      + '</button>'
+      + (open
+        ? '<div class="mt-3 pt-3 border-t border-slate-100 fade-in">'
+          + '<p class="text-xs text-slate-600 leading-relaxed">' + L(t.detail) + '</p>'
+          + '<div class="mt-2 inline-block rounded-full bg-orange-50 text-athletic px-2.5 py-1 text-[10px] font-extrabold">' + L(t.target) + '</div>'
+          + '</div>'
+        : '')
+      + '</div>';
+  }).join('');
+
+  $('termsGrid').querySelectorAll('[data-term]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = btn.dataset.term;
+      state['term_' + i] = !state['term_' + i];
+      renderTerms();
+    });
+  });
+}
+
+function renderChecklist() {
+  $('chkGrid').innerHTML = CHECKLIST.map(c => {
+    const on = state.checked.has(c.id);
+    return '<label class="cursor-pointer select-none rounded-2xl border p-3 flex items-start gap-2.5 transition '
+      + (on ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:border-slate-300') + '">'
+      + '<input type="checkbox" data-chk="' + c.id + '" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" ' + (on ? 'checked' : '') + ' />'
+      + '<span class="min-w-0">'
+      +   '<span class="block text-[12px] font-extrabold text-charcoal leading-snug">' + c.icon + ' ' + L(c.label) + '</span>'
+      +   '<span class="block text-[10px] text-slate-500 font-semibold mt-0.5 leading-snug">' + L(c.note) + '</span>'
+      + '</span>'
+      + '</label>';
+  }).join('');
+
+  $('chkTotal').textContent = CHECKLIST.length;
+  $('chkCount').textContent = state.checked.size;
+
+  $('chkGrid').querySelectorAll('[data-chk]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) state.checked.add(cb.dataset.chk);
+      else state.checked.delete(cb.dataset.chk);
+      renderChecklist();
+    });
+  });
+}
+
+/* =====================================================================
+   HEALTH CALCULATOR
+   ===================================================================== */
+const BMI_ARC_LEN = 364.42;
+
+function bmiCategory(bmi) {
+  if (bmi < 18.5) return { key: 'cat_uw', color: '#3b82f6' };
+  if (bmi <= 22.9) return { key: 'cat_normal', color: '#16a34a' };
+  if (bmi <= 24.9) return { key: 'cat_ow', color: '#f59e0b' };
+  return { key: 'cat_obese', color: '#dc2626' };
+}
+
+function renderHealthEmpty() {
+  $('healthResults').innerHTML = ['res_bmi', 'res_whtr', 'res_bf', 'res_lbm', 'res_bmr', 'res_tdee'].map(k => {
+    return '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">'
+      + '<div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">' + L(I18N[k]) + '</div>'
+      + '<div class="mt-1 text-lg font-black text-slate-300">—</div>'
+      + '</div>';
+  }).join('');
+}
+
+function calcHealth() {
+  const err = $('healthErr');
+  err.classList.add('hidden');
+
+  const gender = val('hGender');
+  const age = num('hAge');
+  const ft = num('hFt') || 0;
+  const inch = num('hIn') || 0;
+  const kg = num('hKg');
+  const waist = num('hWaist');
+  const neck = num('hNeck');
+  const hip = num('hHip') || 0;
+  const act = parseFloat(val('hActivity')) || 1.55;
+  const goal = val('hGoal');
+
+  const totalInches = ft * 12 + inch;
+
+  if (!age || age < 10 || age > 100 || !totalInches || totalInches < 36 || !kg || kg < 25) {
+    err.textContent = L(I18N.err_fill);
+    err.classList.remove('hidden');
+    return;
+  }
+
+  const cm = totalInches * 2.54;
+  const m = cm / 100;
+  const bmi = kg / (m * m);
+
+  // Waist to height
+  const whtr = waist > 0 ? (waist / totalInches) : null;
+
+  // US Navy body fat
+  let bf = null;
+  if (waist > 0 && neck > 0) {
+    if (gender === 'male') {
+      if (waist - neck > 0) {
+        bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(totalInches) + 36.76;
+      }
+    } else {
+      if (hip > 0 && (waist + hip - neck) > 0) {
+        bf = 163.205 * Math.log10(waist + hip - neck) - 97.684 * Math.log10(totalInches) - 78.387;
+      }
+    }
+  }
+  if (bf !== null && isFinite(bf)) bf = clamp(bf, 3, 60);
+  else bf = null;
+
+  // BMR — Mifflin St Jeor
+  const bmr = gender === 'male'
+    ? (10 * kg + 6.25 * cm - 5 * age + 5)
+    : (10 * kg + 6.25 * cm - 5 * age - 161);
+
+  const tdee = bmr * act;
+
+  let goalKcal = tdee;
+  if (goal === 'fl') goalKcal = tdee * 0.80;
+  else if (goal === 'mg') goalKcal = tdee * 1.10;
+  else goalKcal = tdee * 0.90;
+
+  const lbm = bf !== null ? kg * (1 - bf / 100) : kg * 0.78;
+
+  const water = Math.round(kg * 0.035 * 10) / 10;
+
+  state.health = {
+    bmi: Math.round(bmi * 10) / 10,
+    bmiCat: L(bmiCategory(bmi).key),
+    whtr: whtr !== null ? Math.round(whtr * 100) / 100 : null,
+    bf: bf !== null ? Math.round(bf * 10) / 10 : null,
+    lbm: Math.round(lbm * 10) / 10,
+    bmr: Math.round(bmr),
+    tdee: Math.round(tdee),
+    goalKcal: Math.round(goalKcal),
+    water: water,
+    goal: goal,
+    gender: gender,
+    age: age,
+    kg: kg
+  };
+
+  // Gauge
+  const cat = bmiCategory(bmi);
+  const progress = clamp((bmi - 15) / 20, 0, 1);
+  const arc = $('bmiArc');
+  arc.style.stroke = cat.color;
+  arc.setAttribute('stroke-dashoffset', String(BMI_ARC_LEN * (1 - progress)));
+  $('bmiValue').textContent = (Math.round(bmi * 10) / 10).toFixed(1);
+  const catEl = $('bmiCat');
+  catEl.textContent = L(I18N[cat.key]);
+  catEl.style.color = cat.color;
+
+  // Result cards
+  const whtrLabel = whtr === null ? '—' : (whtr < 0.5 ? L(I18N.whtr_good) : (whtr < 0.6 ? L(I18N.whtr_watch) : L(I18N.whtr_high)));
+  const whtrColor = whtr === null ? 'text-slate-300' : (whtr < 0.5 ? 'text-emerald-600' : (whtr < 0.6 ? 'text-amber-600' : 'text-red-600'));
+
+  const cards = [
+    { k: 'res_bmi', v: (Math.round(bmi * 10) / 10).toFixed(1), sub: L(I18N[cat.key]), color: 'text-charcoal' },
+    { k: 'res_whtr', v: whtr === null ? '—' : whtr.toFixed(2), sub: whtrLabel, color: whtrColor },
+    { k: 'res_bf', v: bf === null ? '—' : (Math.round(bf * 10) / 10).toFixed(1) + '%', sub: bf === null ? L(I18N.err_fill2) : 'US Navy', color: 'text-charcoal' },
+    { k: 'res_lbm', v: (Math.round(lbm * 10) / 10).toFixed(1) + ' kg', sub: 'Lean mass', color: 'text-charcoal' },
+    { k: 'res_bmr', v: Math.round(bmr) + ' kcal', sub: 'Mifflin–St Jeor', color: 'text-charcoal' },
+    { k: 'res_tdee', v: Math.round(tdee) + ' kcal', sub: L(I18N.res_target) + ': ' + Math.round(goalKcal), color: 'text-athletic' }
+  ];
+
+  $('healthResults').innerHTML = cards.map(c => {
+    return '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 fade-in">'
+      + '<div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">' + L(I18N[c.k]) + '</div>'
+      + '<div class="mt-1 text-lg font-black ' + c.color + ' leading-none">' + c.v + '</div>'
+      + '<div class="mt-1 text-[10px] font-bold text-slate-400 leading-snug">' + c.sub + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+function resetHealth() {
+  ['hAge', 'hFt', 'hIn', 'hKg', 'hWaist', 'hNeck', 'hHip'].forEach(id => { if ($(id)) $(id).value = ''; });
+  $('hGender').value = 'male';
+  $('hActivity').value = '1.55';
+  $('hGoal').value = 'lr';
+  $('healthErr').classList.add('hidden');
+  state.health = null;
+  const arc = $('bmiArc');
+  arc.setAttribute('stroke-dashoffset', String(BMI_ARC_LEN));
+  arc.style.stroke = '#ea580c';
+  $('bmiValue').textContent = '—';
+  const catEl = $('bmiCat');
+  catEl.textContent = L(I18N.await);
+  catEl.style.color = '#94a3b8';
+  renderHealthEmpty();
+}
+
+function syncHipField() {
+  const g = val('hGender');
+  const wrap = $('hipWrap');
+  if (!wrap) return;
+  wrap.style.opacity = g === 'female' ? '1' : '0.45';
+}
+
+/* =====================================================================
+   RENDER — DIET
+   ===================================================================== */
+function renderDiet() {
+  // Goal pills
+  $('dietGoalPills').innerHTML = DIET_GOALS.map(g => {
+    const active = g.id === state.dietGoal;
+    const cls = active
+      ? 'bg-charcoal text-white border-charcoal shadow-sm'
+      : 'bg-white text-slate-600 border-slate-200 hover:border-charcoal';
+    return '<button data-dgoal="' + g.id + '" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-extrabold border transition ' + cls + '">' + L(g.label) + '</button>';
+  }).join('');
+
+  $('dietGoalPills').querySelectorAll('[data-dgoal]').forEach(b => {
+    b.addEventListener('click', () => { state.dietGoal = b.dataset.dgoal; renderDiet(); });
+  });
+
+  // Pref pills
+  $('dietPrefPills').innerHTML = DIET_PREFS.map(p => {
+    const active = p.id === state.dietPref;
+    const cls = active
+      ? 'bg-wa text-white border-wa shadow-sm'
+      : 'bg-white text-slate-600 border-slate-200 hover:border-wa';
+    return '<button data-dpref="' + p.id + '" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-extrabold border transition ' + cls + '">' + L(p.label) + '</button>';
+  }).join('');
+
+  $('dietPrefPills').querySelectorAll('[data-dpref]').forEach(b => {
+    b.addEventListener('click', () => { state.dietPref = b.dataset.dpref; renderDiet(); });
+  });
+
+  const t = DIET_TARGETS[state.dietGoal];
+
+  // Meals
+  const meals = MEALS[state.dietPref];
+  $('dietKcalBadge').textContent = t.kcal + ' kcal';
+  $('mealList').innerHTML = meals.map((m, i) => {
+    return '<div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3 flex gap-3">'
+      + '<div class="shrink-0 grid place-items-center w-9 h-9 rounded-xl bg-charcoal text-white text-xs font-black">' + (i + 1) + '</div>'
+      + '<div class="min-w-0 flex-1">'
+      +   '<div class="flex items-center justify-between gap-2">'
+      +     '<div class="text-xs font-black text-charcoal">' + L(m.name) + '</div>'
+      +     '<div class="text-[10px] font-extrabold text-athletic shrink-0">' + m.time + '</div>'
+      +   '</div>'
+      +   '<div class="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">' + L(m.items) + '</div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  // Macro bars
+  const maxMap = { kcal: 3200, protein: 200, carbs: 350, fats: 90, fiber: 45 };
+  const macros = [
+    { k: 'macro_cal', v: t.kcal, unit: 'kcal', color: 'bg-athletic' },
+    { k: 'macro_p', v: t.protein, unit: 'g', color: 'bg-rose-500' },
+    { k: 'macro_c', v: t.carbs, unit: 'g', color: 'bg-amber-500' },
+    { k: 'macro_f', v: t.fats, unit: 'g', color: 'bg-sky-500' },
+    { k: 'macro_fib', v: t.fiber, unit: 'g', color: 'bg-emerald-500' }
+  ];
+
+  $('macroBars').innerHTML = macros.map(m => {
+    const key = m.k === 'macro_cal' ? 'kcal' : (m.k === 'macro_p' ? 'protein' : (m.k === 'macro_c' ? 'carbs' : (m.k === 'macro_f' ? 'fats' : 'fiber')));
+    const pct = clamp((m.v / maxMap[key]) * 100, 4, 100);
+    return '<div>'
+      + '<div class="flex items-center justify-between text-[11px] font-extrabold mb-1">'
+      +   '<span class="text-slate-600">' + L(I18N[m.k]) + '</span>'
+      +   '<span class="text-charcoal">' + m.v + ' ' + m.unit + '</span>'
+      + '</div>'
+      + '<div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">'
+      +   '<div class="bar-fill h-full rounded-full ' + m.color + '" style="width:' + pct + '%"></div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  // Micros
+  const statusColor = { ok: 'bg-emerald-500', watch: 'bg-amber-500', low: 'bg-red-500' };
+  const statusText = { ok: 'text-emerald-600', watch: 'text-amber-600', low: 'text-red-600' };
+  const statusWidth = { ok: 88, watch: 60, low: 32 };
+
+  $('microList').innerHTML = MICROS.map(mi => {
+    const st = mi.status[state.dietPref] || 'watch';
+    return '<div>'
+      + '<div class="flex items-center justify-between text-[11px] font-extrabold mb-1">'
+      +   '<span class="text-slate-700">' + L(mi.name) + ' <span class="text-slate-400 font-bold">· ' + mi.target + '</span></span>'
+      +   '<span class="' + statusText[st] + ' uppercase text-[9px] tracking-wider">' + st + '</span>'
+      + '</div>'
+      + '<div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">'
+      +   '<div class="bar-fill h-full rounded-full ' + statusColor[st] + '" style="width:' + statusWidth[st] + '%"></div>'
+      + '</div>'
+      + '<div class="text-[10px] text-slate-400 font-semibold mt-1">' + L(mi.tip) + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+/* =====================================================================
+   RENDER — FACILITIES
+   ===================================================================== */
+function crowdWord(p) {
+  if (p >= 75) return L(I18N.crowd_high);
+  if (p >= 45) return L(I18N.crowd_mid);
+  return L(I18N.crowd_low);
+}
+
+function crowdColor(p) {
+  if (p >= 75) return 'bg-red-500';
+  if (p >= 45) return 'bg-amber-500';
+  return 'bg-emerald-500';
+}
+
+function renderFacilities() {
+  $('zoneTabs').innerHTML = ZONES.map(z => {
+    const active = z.id === state.zone;
+    const cls = active
+      ? 'bg-charcoal text-white border-charcoal shadow-md'
+      : 'bg-white text-slate-600 border-slate-200 hover:border-charcoal';
+    return '<button data-zone="' + z.id + '" class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition ' + cls + '">' + L(z.name) + '</button>';
+  }).join('');
+
+  $('zoneTabs').querySelectorAll('[data-zone]').forEach(b => {
+    b.addEventListener('click', () => { state.zone = b.dataset.zone; renderFacilities(); });
+  });
+
+  const z = ZONES.find(x => x.id === state.zone) || ZONES[0];
+  const tags = z.tags[state.lang] || z.tags.en;
+
+  $('zoneContent').innerHTML = ''
+    + '<h3 class="text-xl sm:text-2xl font-black text-white leading-tight">' + L(z.name) + '</h3>'
+    + '<p class="mt-2 text-sm text-slate-300 leading-relaxed">' + L(z.desc) + '</p>'
+    + '<div class="mt-4 text-[10px] font-extrabold uppercase tracking-widest text-slate-500">' + L(I18N.fac_equip) + '</div>'
+    + '<div class="mt-2 flex flex-wrap gap-2">'
+    +   tags.map(t => '<span class="rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-slate-200">' + t + '</span>').join('')
+    + '</div>'
+    + '<div class="mt-5 grid grid-cols-3 gap-2">'
+    +   '<div class="rounded-xl bg-white/5 p-3 text-center"><div class="text-lg font-black text-white">' + z.crowd.morning + '%</div><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">' + L(I18N.crowd_m) + '</div></div>'
+    +   '<div class="rounded-xl bg-white/5 p-3 text-center"><div class="text-lg font-black text-white">' + z.crowd.afternoon + '%</div><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">' + L(I18N.crowd_a) + '</div></div>'
+    +   '<div class="rounded-xl bg-white/5 p-3 text-center"><div class="text-lg font-black text-white">' + z.crowd.evening + '%</div><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">' + L(I18N.crowd_e) + '</div></div>'
+    + '</div>';
+
+  const rows = [
+    { label: L(I18N.crowd_m) + ' · 6–10 AM', v: z.crowd.morning },
+    { label: L(I18N.crowd_a) + ' · 12–4 PM', v: z.crowd.afternoon },
+    { label: L(I18N.crowd_e) + ' · 6–10 PM', v: z.crowd.evening }
+  ];
+
+  $('crowdBars').innerHTML = rows.map(r => {
+    return '<div>'
+      + '<div class="flex items-center justify-between text-[11px] font-extrabold mb-1.5">'
+      +   '<span class="text-slate-600">' + r.label + '</span>'
+      +   '<span class="text-slate-400">' + crowdWord(r.v) + '</span>'
+      + '</div>'
+      + '<div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden">'
+      +   '<div class="bar-fill h-full rounded-full ' + crowdColor(r.v) + '" style="width:' + r.v + '%"></div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  const best = rows.reduce((a, b) => (a.v <= b.v ? a : b));
+  $('bestTime').textContent = best.label + ' · ' + best.v + '% ' + L(I18N.crowd_low).toLowerCase();
+}
+
+/* =====================================================================
+   RENDER — PLANS
+   ===================================================================== */
+function renderPlans() {
+  $('planGrid').innerHTML = PLANS.map(p => {
+    const save = p.mrp - p.price;
+    const perMonth = Math.round(p.price / parseInt(p.id, 10));
+    const featured = p.popular;
+
+    return '<div class="relative rounded-3xl border p-5 flex flex-col '
+      + (featured ? 'bg-charcoal border-charcoal text-white shadow-2xl' : 'bg-white border-slate-200 text-charcoal shadow-sm') + '">'
+      + (featured ? '<span class="absolute -top-2.5 left-5 rounded-full bg-athletic px-3 py-1 text-[9px] font-extrabold uppercase tracking-widest text-white">' + L(I18N.plan_popular) + '</span>' : '')
+      + '<div class="text-[11px] font-extrabold uppercase tracking-widest ' + (featured ? 'text-slate-400' : 'text-slate-400') + '">' + L(p.label) + '</div>'
+      + '<div class="mt-2 flex items-end gap-1.5">'
+      +   '<span class="text-3xl font-black leading-none">₹' + p.price.toLocaleString('en-IN') + '</span>'
+      + '</div>'
+      + '<div class="mt-1 flex items-center gap-2 text-[11px] font-bold">'
+      +   '<span class="line-through ' + (featured ? 'text-slate-500' : 'text-slate-400') + '">₹' + p.mrp.toLocaleString('en-IN') + '</span>'
+      +   '<span class="rounded-full ' + (featured ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-50 text-emerald-700') + ' px-2 py-0.5 text-[10px] font-extrabold">' + L(I18N.plan_save) + ' ₹' + save.toLocaleString('en-IN') + '</span>'
+      + '</div>'
+      + '<div class="mt-1 text-[10px] font-bold ' + (featured ? 'text-slate-400' : 'text-slate-500') + '">≈ ₹' + perMonth.toLocaleString('en-IN') + ' ' + L(I18N.plan_permonth) + '</div>'
+      + '<div class="mt-4 text-[10px] font-extrabold uppercase tracking-widest ' + (featured ? 'text-slate-500' : 'text-slate-400') + '">' + L(I18N.plan_incl) + '</div>'
+      + '<ul class="mt-2 space-y-1.5 flex-1">'
+      +   (p.features[state.lang] || p.features.en).map(f => '<li class="flex gap-2 text-[11px] sm:text-xs leading-relaxed ' + (featured ? 'text-slate-300' : 'text-slate-600') + '"><span class="' + (featured ? 'text-emerald-400' : 'text-wa') + ' font-black">✓</span><span>' + f + '</span></li>').join('')
+      + '</ul>'
+      + '<a href="' + waLink('Hi Flowmode Fitness! I want to join the ' + L(p.label) + ' plan (₹' + p.price + '). Please share the next steps.') + '" target="_blank" rel="noopener" '
+      +   'class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-extrabold transition '
+      +   (featured ? 'bg-athletic text-white hover:bg-orange-700' : 'bg-charcoal text-white hover:bg-black') + '">'
+      +   L(I18N.plan_cta)
+      + '</a>'
+      + '</div>';
+  }).join('');
+}
+
+/* =====================================================================
+   RENDER — REVIEWS
+   ===================================================================== */
+function renderReviews() {
+  $('reviewGrid').innerHTML = REVIEWS.map(r => {
+    const stars = '★'.repeat(r.stars);
+    return '<div class="rounded-3xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col">'
+      + '<div class="flex items-center gap-2.5">'
+      +   '<div class="grid place-items-center w-9 h-9 rounded-full bg-athletic/10 text-athletic font-black text-sm">' + r.name.charAt(0) + '</div>'
+      +   '<div class="min-w-0">'
+      +     '<div class="text-sm font-black text-charcoal truncate">' + r.name + '</div>'
+      +     '<div class="text-[10px] font-bold text-slate-400">' + r.meta + '</div>'
+      +   '</div>'
+      +   '<div class="ml-auto text-athletic text-xs tracking-tight shrink-0">' + stars + '</div>'
+      + '</div>'
+      + '<p class="mt-3 text-[13px] text-slate-600 leading-relaxed flex-1">"' + L(r.text) + '"</p>'
+      + '</div>';
+  }).join('');
+}
+
+/* =====================================================================
+   RENDER — FAQ
+   ===================================================================== */
+function renderFaq() {
+  $('faqList').innerHTML = FAQS.map((f, i) => {
+    const open = state.faqOpen.has(i);
+    return '<div class="rounded-2xl border ' + (open ? 'border-athletic/40 bg-orange-50/40' : 'border-slate-200 bg-white') + ' overflow-hidden">'
+      + '<button data-faq="' + i + '" class="w-full flex items-center gap-3 px-4 py-3.5 text-left">'
+      +   '<span class="flex-1 text-[13px] sm:text-sm font-extrabold text-charcoal">' + L(f.q) + '</span>'
+      +   '<span class="shrink-0 text-athletic font-black text-lg leading-none">' + (open ? '−' : '+') + '</span>'
+      + '</button>'
+      + (open ? '<div class="px-4 pb-4 fade-in"><p class="text-[12px] sm:text-[13px] text-slate-600 leading-relaxed">' + L(f.a) + '</p></div>' : '')
+      + '</div>';
+  }).join('');
+
+  $('faqList').querySelectorAll('[data-faq]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.faq, 10);
+      if (state.faqOpen.has(i)) state.faqOpen.delete(i);
+      else state.faqOpen.add(i);
+      renderFaq();
+    });
+  });
+}
+
+/* =====================================================================
+   RENDER ALL
+   ===================================================================== */
+function renderAll() {
+  renderLibrary();
+  renderTerms();
+  renderChecklist();
+  renderDiet();
+  renderFacilities();
+  renderPlans();
+  renderReviews();
+  renderFaq();
+
+  if (state.health) {
+    // re-render result labels only
+    calcHealth();
+  } else {
+    renderHealthEmpty();
+  }
+  updateOpenBadge();
+}
+
+/* =====================================================================
+   3D TILT TRIAL PASS
+   ===================================================================== */
+function attachTilt(el) {
+  if (!el) return;
+  let raf = null;
+  el.addEventListener('mousemove', (e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      el.style.transform = 'perspective(900px) rotateY(' + (x * 14).toFixed(2) + 'deg) rotateX(' + (-y * 14).toFixed(2) + 'deg) scale(1.02)';
+      el.style.boxShadow = '0 30px 60px -20px rgba(234,88,12,' + (0.25 + Math.abs(x) * 0.3).toFixed(2) + ')';
+    });
+  });
+  el.addEventListener('mouseleave', () => {
+    if (raf) cancelAnimationFrame(raf);
+    el.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)';
+    el.style.boxShadow = '';
+  });
+}
+
+/* =====================================================================
+   DIET WHATSAPP REPORT
+   ===================================================================== */
+function sendDietReport() {
+  const t = DIET_TARGETS[state.dietGoal];
+  const goalLabel = DIET_GOALS.find(g => g.id === state.dietGoal).label.en;
+  const prefLabel = DIET_PREFS.find(p => p.id === state.dietPref).label.en;
+
+  let msg = 'Hi Flowmode Fitness! Here is my plan summary:\n\n';
+  msg += '• Goal: ' + goalLabel + '\n';
+  msg += '• Preference: ' + prefLabel + '\n';
+  msg += '• Targets: ' + t.kcal + ' kcal | Protein ' + t.protein + 'g | Carbs ' + t.carbs + 'g | Fats ' + t.fats + 'g | Fiber ' + t.fiber + 'g\n';
+
+  if (state.health) {
+    const h = state.health;
+    msg += '\n• BMI (South Asian): ' + h.bmi + ' (' + h.bmiCat + ')\n';
+    if (h.whtr !== null) msg += '• Waist-to-Height: ' + h.whtr + '\n';
+    if (h.bf !== null) msg += '• Body Fat: ' + h.bf + '%\n';
+    msg += '• Lean Body Mass: ' + h.lbm + ' kg\n';
+    msg += '• BMR: ' + h.bmr + ' kcal | TDEE: ' + h.tdee + ' kcal\n';
+    msg += '• Goal Calories: ' + h.goalKcal + ' kcal\n';
+  } else {
+    msg += '\n(I have not run the Health Lab calculator yet.)\n';
+  }
+
+  msg += '\nPlease share the free trial and diet consult details.';
+  window.open(waLink(msg), '_blank', 'noopener');
+}
+
+/* =====================================================================
+   EVENTS + INIT
+   ===================================================================== */
+function init() {
+  $('year').textContent = new Date().getFullYear();
+  $('footAddress').textContent = GYM_CONFIG.address;
+  $('heroRating').textContent = GYM_CONFIG.rating;
+
+  // Language buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  // Health calc
+  $('calcBtn').addEventListener('click', calcHealth);
+  $('resetBtn').addEventListener('click', resetHealth);
+  $('hGender').addEventListener('change', syncHipField);
+
+  // Diet report
+  $('dietWaBtn').addEventListener('click', sendDietReport);
+
+  // Trial pass
+  const trialBtn = $('trialBtn');
+  const trialName = $('trialName');
+  const trialPhone = $('trialPhone');
+  const trialErr = $('trialErr');
+
+  trialName.addEventListener('input', () => {
+    const v = trialName.value.trim();
+    $('passName').textContent = v ? v.toUpperCase().slice(0, 22) : L(I18N.pass_name);
+  });
+
+  trialBtn.addEventListener('click', () => {
+    trialErr.classList.add('hidden');
+    const name = trialName.value.trim();
+    const phone = trialPhone.value.replace(/\D/g, '');
+
+    if (!name || phone.length !== 10) {
+      trialErr.textContent = L(I18N.trial_err);
+      trialErr.classList.remove('hidden');
+      return;
+    }
+
+    const msg = 'Hi Flowmode Fitness! I want to claim my VIP FREE TRIAL PASS.\n\n'
+      + '• Name: ' + name + '\n'
+      + '• WhatsApp: ' + phone + '\n'
+      + '• Location: Preet Vihar\n\n'
+      + 'Please confirm my slot.';
+
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+
+  // Tilt
+  attachTilt($('trialPass'));
+
+  // Initial render
+  applyStaticI18n();
+  renderAll();
+  syncHipField();
+  resetHealth();
+
+  // Open badge refresh
+  setInterval(updateOpenBadge, 60000);
+
+  // Re-apply static text on language change (dynamic handled by renderAll)
+  window.addEventListener('resize', () => { /* no-op, layout is fluid */ });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

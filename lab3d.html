@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>3D Biomechanics Lab — Flowmode Fitness</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0f19; color: #f8fafc; overflow-x: hidden; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  canvas { display: block; touch-action: none; outline: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 select-none">
+
+<!-- Top Bar (hidden automatically when ?embed=1) -->
+<header id="topBar" class="sticky top-0 z-30 bg-[#0b0f19]/90 backdrop-blur border-b border-slate-800 px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+  <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-white bg-slate-800/80 px-3 py-1.5 rounded-lg whitespace-nowrap shrink-0">
+    <span>←</span><span>Back to Gym</span>
+  </a>
+  <div class="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">3D Biomechanics Lab</div>
+  <a href="posture.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] px-3 py-1.5 rounded-lg whitespace-nowrap shrink-0">
+    <span>AI Camera</span><span>→</span>
+  </a>
+</header>
+
+<!-- Main 3D Stage Container -->
+<main id="stageShell" class="relative w-full h-[100dvh] overflow-hidden bg-[#0b0f19]">
+  <div id="canvasMount" class="absolute inset-0 w-full h-full"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loaderOverlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0b0f19]/90 backdrop-blur-sm transition-opacity duration-300">
+    <div class="w-10 h-10 rounded-full border-2 border-[#ea580c] border-t-transparent animate-spin"></div>
+    <p class="mt-3 text-xs font-bold tracking-wide text-slate-300">Loading 3D Athlete Rig...</p>
+  </div>
+
+  <!-- Top HUD Overlay -->
+  <div class="pointer-events-none absolute top-3 left-3 right-3 z-10 flex items-start justify-between gap-2">
+    <div class="rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700/80 px-3 py-2 max-w-[62%]">
+      <div class="flex items-center gap-2">
+        <span id="liveBadge" class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>LIVE
+        </span>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate" id="exCategory">Lower Body</span>
+      </div>
+      <div id="exTitle" class="mt-1 text-sm sm:text-base font-extrabold text-white leading-tight truncate">Barbell Back Squat</div>
+      <div id="exMuscles" class="mt-0.5 text-[11px] font-semibold text-[#fb923c] truncate">Quads · Glutes · Core</div>
+    </div>
+
+    <div class="flex gap-1.5 shrink-0">
+      <div class="rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700/80 px-2.5 py-2 text-center min-w-[62px]">
+        <div class="text-[9px] font-bold uppercase text-slate-400" id="jointLabel">Knee</div>
+        <div id="angleVal" class="text-base sm:text-lg font-extrabold text-white leading-tight">90°</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700/80 px-2.5 py-2 text-center min-w-[58px]">
+        <div class="text-[9px] font-bold uppercase text-slate-400">Tension</div>
+        <div id="tensionVal" class="text-base sm:text-lg font-extrabold text-[#fb923c] leading-tight">85%</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700/80 px-2.5 py-2 text-center min-w-[48px]">
+        <div class="text-[9px] font-bold uppercase text-slate-400">Reps</div>
+        <div id="repVal" class="text-base sm:text-lg font-extrabold text-emerald-400 leading-tight">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mistake / Coaching Banner -->
+  <div id="coachBanner" class="pointer-events-none absolute top-[88px] left-3 right-3 z-10 flex justify-center">
+    <div id="coachPill" class="rounded-lg bg-emerald-950/85 border border-emerald-500/40 px-3 py-1 text-[11px] font-bold text-emerald-300 text-center shadow-lg">
+      ✓ Neutral spine, knees tracking over toes, full 90° depth
+    </div>
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <div class="absolute bottom-3 left-3 right-3 z-10 flex flex-col gap-2">
+    <!-- Exercise Selector Strip -->
+    <div id="exPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+    <!-- Action Controls Strip -->
+    <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar rounded-xl bg-slate-900/85 backdrop-blur border border-slate-700/80 p-1.5">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="playBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 text-[11px] font-bold text-white whitespace-nowrap">⏸ Pause</button>
+        <button id="speedBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 whitespace-nowrap">1.0x</button>
+        <button id="formBtn" type="button" class="rounded-lg bg-emerald-600/25 border border-emerald-500/50 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-300 whitespace-nowrap">✓ Proper Form</button>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button data-cam="threeQuarter" type="button" class="cam-btn rounded-lg bg-[#ea580c] px-2 py-1.5 text-[10px] font-bold text-white whitespace-nowrap">3/4 View</button>
+        <button data-cam="side" type="button" class="cam-btn rounded-lg bg-slate-800 px-2 py-1.5 text-[10px] font-bold text-slate-300 whitespace-nowrap">Side</button>
+        <button data-cam="front" type="button" class="cam-btn rounded-lg bg-slate-800 px-2 py-1.5 text-[10px] font-bold text-slate-300 whitespace-nowrap">Front</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const params = new URLSearchParams(window.location.search);
+const isEmbed = params.get('embed') === '1';
+const initialEx = params.get('ex') || 'squat';
+
+if (isEmbed) {
+  const topBar = document.getElementById('topBar');
+  if (topBar) topBar.style.display = 'none';
+} else {
+  const shell = document.getElementById('stageShell');
+  if (shell) shell.style.height = 'calc(100dvh - 3.5rem)';
+}
+
+const EXERCISES = {
+  squat: {
+    id: 'squat', label: 'Squat', title: 'Barbell Back Squat', category: 'Legs & Glutes',
+    muscles: 'Quads · Glutes · Core', joint: 'Knee',
+    goodTip: '✓ Chest proud, hips back, knees tracking over toes to 90°',
+    badTip: '✕ MISTAKE: Excessive forward torso lean & shallow half-rep'
+  },
+  pushup: {
+    id: 'pushup', label: 'Push-Up', title: 'Strict Tempo Push-Up', category: 'Chest & Push',
+    muscles: 'Pecs · Front Delts · Triceps', joint: 'Elbow',
+    goodTip: '✓ Straight plank line from head to heels, elbows at 45°',
+    badTip: '✕ MISTAKE: Lower back sagging & flared elbows'
+  },
+  rdl: {
+    id: 'rdl', label: 'Deadlift', title: 'Romanian Deadlift (RDL)', category: 'Posterior Chain',
+    muscles: 'Hamstrings · Glutes · Lower Back', joint: 'Hip',
+    goodTip: '✓ Hips push straight back, neutral spine, bar close to shins',
+    badTip: '✕ MISTAKE: Rounding upper/lower back at bottom stretch'
+  },
+  bench: {
+    id: 'bench', label: 'Bench Press', title: 'Flat Barbell Bench Press', category: 'Chest & Push',
+    muscles: 'Pectorals · Triceps · Front Delts', joint: 'Elbow',
+    goodTip: '✓ Shoulder blades tucked, bar touches mid-chest, controlled press',
+    badTip: '✕ MISTAKE: Bouncing bar off chest with uneven lockout'
+  },
+  pulldown: {
+    id: 'pulldown', label: 'Lat Pulldown', title: 'Wide-Grip Lat Pulldown', category: 'Back & Pull',
+    muscles: 'Latissimus Dorsi · Biceps · Rear Delts', joint: 'Elbow',
+    goodTip: '✓ Drive elbows down to ribs, pull bar to upper collarbone',
+    badTip: '✕ MISTAKE: Swinging torso far back using momentum'
+  },
+  plank: {
+    id: 'plank', label: 'Plank', title: 'Isometric Core Plank', category: 'Core & Stability',
+    muscles: 'Rectus Abdominis · Transverse Core · Glutes', joint: 'Spine',
+    goodTip: '✓ Ribs tucked, glutes squeezed, straight 180° body line',
+    badTip: '✕ MISTAKE: Hips dropping toward floor straining lower back'
+  }
+};
+
+let currentEx = EXERCISES[initialEx] ? initialEx : 'squat';
+let isPlaying = true;
+let speedMult = 1.0;
+let isMistakeMode = false;
+let simTime = 0;
+let repCount = 0;
+let prevPhase = 0;
+
+// Scene Setup
+const mount = document.getElementById('canvasMount');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f19);
+scene.fog = new THREE.FogExp2(0x0b0f19, 0.06);
+
+const camera = new THREE.PerspectiveCamera(42, mount.clientWidth / Math.max(1, mount.clientHeight), 0.1, 50);
+camera.position.set(2.3, 1.45, 2.7);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(mount.clientWidth, mount.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+mount.appendChild(renderer.domElement);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.target.set(0, 0.9, 0);
+controls.minDistance = 1.4;
+controls.maxDistance = 6.0;
+controls.maxPolarAngle = Math.PI / 2 - 0.04;
+
+// Studio Lighting
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+keyLight.position.set(3, 5, 4);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.1);
+rimLight.position.set(-3, 3, -3);
+scene.add(rimLight);
+
+const accentLight = new THREE.PointLight(0xea580c, 2.0, 6);
+accentLight.position.set(0, 0.6, 1.5);
+scene.add(accentLight);
+
+// Lifting Platform Floor
+const platformGeo = new THREE.CylinderGeometry(1.85, 1.9, 0.05, 48);
+const platformMat = new THREE.MeshStandardMaterial({ color: 0x151c2c, roughness: 0.65, metalness: 0.25 });
+const platform = new THREE.Mesh(platformGeo, platformMat);
+platform.position.y = -0.025;
+platform.receiveShadow = true;
+scene.add(platform);
+
+const ringGeo = new THREE.RingGeometry(1.72, 1.76, 64);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0xea580c, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+const ring = new THREE.Mesh(ringGeo, ringMat);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.002;
+scene.add(ring);
+
+// Gym Props (Barbell, Bench, Lat Bar)
+function createBarbell() {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.016, 0.016, 1.95, 16),
+    new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.2 })
+  );
+  shaft.rotation.z = Math.PI / 2;
+  shaft.castShadow = true;
+  g.add(shaft);
+
+  const plateMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.45, metalness: 0.3 });
+  const collarMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.3, metalness: 0.5 });
+
+  [-0.72, 0.72].forEach(x => {
+    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.036, 28), plateMat);
+    p1.rotation.z = Math.PI / 2;
+    p1.position.x = x;
+    p1.castShadow = true;
+    g.add(p1);
+
+    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.028, 28), plateMat);
+    p2.rotation.z = Math.PI / 2;
+    p2.position.x = x + (x > 0 ? 0.045 : -0.045);
+    g.add(p2);
+
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.03, 16), collarMat);
+    collar.rotation.z = Math.PI / 2;
+    collar.position.x = x + (x > 0 ? 0.08 : -0.08);
+    g.add(collar);
+  });
+  return g;
+}
+
+function createBench() {
+  const g = new THREE.Group();
+  const pad = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.08, 1.25),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 })
+  );
+  pad.position.set(0, 0.42, 0);
+  pad.castShadow = true;
+  pad.receiveShadow = true;
+  g.add(pad);
+
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.35 });
+  [-0.45, 0.45].forEach(z => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.4, 0.08), legMat);
+    post.position.set(0, 0.2, z);
+    g.add(post);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.1), legMat);
+    foot.position.set(0, 0.02, z);
+    g.add(foot);
+  });
+  return g;
+}
+
+function createLatRig() {
+  const g = new THREE.Group();
+  const seat = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.08, 0.42),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 })
+  );
+  seat.position.set(0, 0.46, 0);
+  g.add(seat);
+
+  const post = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 0.46, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.35 })
+  );
+  post.position.set(0, 0.23, 0);
+  g.add(post);
+
+  const bar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.014, 0.014, 1.15, 16),
+    new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.2 })
+  );
+  bar.rotation.z = Math.PI / 2;
+  bar.name = 'latBar';
+  g.add(bar);
+
+  const cable = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.005, 0.005, 1.4, 8),
+    new THREE.MeshBasicMaterial({ color: 0x94a3b8 })
+  );
+  cable.name = 'latCable';
+  g.add(cable);
+  return g;
+}
+
+const barbell = createBarbell();
+const bench = createBench();
+const latRig = createLatRig();
+scene.add(barbell, bench, latRig);
+
+// Glowing Muscle Target Aura Rings (attached to bones dynamically)
+const auraMat = new THREE.MeshBasicMaterial({ color: 0xea580c, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+const auraL = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.016, 12, 32), auraMat);
+const auraR = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.016, 12, 32), auraMat.clone());
+auraL.rotation.x = Math.PI / 2;
+auraR.rotation.x = Math.PI / 2;
+scene.add(auraL, auraR);
+
+// Load Real Rigged Humanoid (Xbot.glb)
+let athlete = null;
+const bones = {};
+const initQuats = {};
+let baseHipsY = 0.95;
+
+const MODEL_URLS = [
+  'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Xbot.glb',
+  'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Xbot.glb'
+];
+
+function hideLoader() {
+  const el = document.getElementById('loaderOverlay');
+  if (el) {
+    el.style.opacity = '0';
+    setTimeout(() => { el.style.display = 'none'; }, 300);
+  }
+}
+
+function loadModel(urlIndex = 0) {
+  if (urlIndex >= MODEL_URLS.length) {
+    hideLoader();
+    return;
+  }
+  const loader = new GLTFLoader();
+  loader.load(
+    MODEL_URLS[urlIndex],
+    (gltf) => {
+      athlete = gltf.scene;
+      // Auto-normalize height to 1.75m and ground at y=0
+      const box = new THREE.Box3().setFromObject(athlete);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const scale = 1.75 / Math.max(0.01, size.y);
+      athlete.scale.setScalar(scale);
+
+      athlete.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          if (obj.material) {
+            obj.material.metalness = 0.35;
+            obj.material.roughness = 0.4;
+          }
+        }
+        if (obj.isBone) {
+          bones[obj.name] = obj;
+          initQuats[obj.name] = obj.quaternion.clone();
+        }
+      });
+
+      scene.add(athlete);
+      if (bones.mixamorigHips) {
+        baseHipsY = bones.mixamorigHips.position.y;
+      }
+      hideLoader();
+    },
+    undefined,
+    () => loadModel(urlIndex + 1)
+  );
+}
+loadModel(0);
+
+function resetPose() {
+  if (!athlete) return;
+  athlete.position.set(0, 0, 0);
+  athlete.rotation.set(0, 0, 0);
+  Object.keys(bones).forEach((name) => {
+    if (initQuats[name]) bones[name].quaternion.copy(initQuats[name]);
+  });
+  if (bones.mixamorigHips) {
+    bones.mixamorigHips.position.set(0, baseHipsY, 0);
+  }
+}
+
+function attachAura(boneL, boneR, intensity, colorHex) {
+  const wpL = new THREE.Vector3();
+  const wpR = new THREE.Vector3();
+  if (boneL) {
+    boneL.getWorldPosition(wpL);
+    auraL.position.copy(wpL);
+    auraL.visible = true;
+  } else auraL.visible = false;
+
+  if (boneR) {
+    boneR.getWorldPosition(wpR);
+    auraR.position.copy(wpR);
+    auraR.visible = true;
+  } else auraR.visible = false;
+
+  const s = 0.85 + intensity * 0.45;
+  auraL.scale.setScalar(s);
+  auraR.scale.setScalar(s);
+  auraL.material.color.setHex(colorHex);
+  auraR.material.color.setHex(colorHex);
+  auraL.material.opacity = 0.25 + intensity * 0.55;
+  auraR.material.opacity = 0.25 + intensity * 0.55;
+}
+
+function animateBiomechanics(t) {
+  // Smooth 0 -> 1 -> 0 rep wave
+  const wave = 0.5 - 0.5 * Math.cos(t * 2.2);
+  if (prevPhase > 0.85 && wave <= 0.85 && isPlaying) {
+    repCount += 1;
+    document.getElementById('repVal').textContent = String(repCount);
+  }
+  prevPhase = wave;
+
+  barbell.visible = false;
+  bench.visible = false;
+  latRig.visible = false;
+
+  let displayAngle = 90;
+  let tensionPct = Math.round(35 + wave * 62);
+  const glowHex = isMistakeMode ? 0xef4444 : 0xea580c;
+
+  if (!athlete || !bones.mixamorigHips) return;
+  resetPose();
+
+  const b = bones;
+  const maxFlex = isMistakeMode ? 0.52 : 1.0;
+  const f = wave * maxFlex;
+
+  if (currentEx === 'squat') {
+    // Drop hips & bend knees while keeping feet grounded
+    const kneeBend = f * 1.48; // ~85 deg flexion
+    const hipBend = f * 1.38;
+    const torsoLean = f * (isMistakeMode ? 0.72 : 0.34);
+
+    b.mixamorigHips.position.y = baseHipsY - f * 38;
+    b.mixamorigHips.position.z = -f * 14;
+
+    if (b.mixamorigLeftUpLeg) b.mixamorigLeftUpLeg.rotateX(-hipBend);
+    if (b.mixamorigRightUpLeg) b.mixamorigRightUpLeg.rotateX(-hipBend);
+    if (b.mixamorigLeftLeg) b.mixamorigLeftLeg.rotateX(kneeBend);
+    if (b.mixamorigRightLeg) b.mixamorigRightLeg.rotateX(kneeBend);
+    if (b.mixamorigLeftFoot) b.mixamorigLeftFoot.rotateX(-(kneeBend - hipBend));
+    if (b.mixamorigRightFoot) b.mixamorigRightFoot.rotateX(-(kneeBend - hipBend));
+
+    if (b.mixamorigSpine) b.mixamorigSpine.rotateX(torsoLean);
+    if (b.mixamorigSpine1) b.mixamorigSpine1.rotateX(torsoLean * 0.5);
+
+    // Arms holding barbell behind neck
+    if (b.mixamorigLeftArm) { b.mixamorigLeftArm.rotateZ(-0.65); b.mixamorigLeftArm.rotateY(-0.5); }
+    if (b.mixamorigRightArm) { b.mixamorigRightArm.rotateZ(0.65); b.mixamorigRightArm.rotateY(0.5); }
+    if (b.mixamorigLeftForeArm) b.mixamorigLeftForeArm.rotateZ(-1.45);
+    if (b.mixamorigRightForeArm) b.mixamorigRightForeArm.rotateZ(1.45);
+
+    athlete.updateMatrixWorld(true);
+    const trapPos = new THREE.Vector3();
+    if (b.mixamorigSpine2) b.mixamorigSpine2.getWorldPosition(trapPos);
+    barbell.visible = true;
+    barbell.position.set(0, trapPos.y + 0.14, trapPos.z - 0.08);
+
+    attachAura(b.mixamorigLeftUpLeg, b.mixamorigRightUpLeg, f, glowHex);
+    displayAngle = Math.round(175 - f * 85);
+  }
+  else if (currentEx === 'pushup') {
+    const elbowBend = f * 1.45;
+    const sag = isMistakeMode ? 0.24 : 0.0;
+
+    athlete.rotation.x = Math.PI / 2;
+    athlete.position.set(0, 0.36 - f * 0.16, -0.35);
+
+    if (b.mixamorigSpine) b.mixamorigSpine.rotateX(-sag);
+    if (b.mixamorigLeftArm) { b.mixamorigLeftArm.rotateZ(-1.35); b.mixamorigLeftArm.rotateX(-1.1 + f * 0.75); }
+    if (b.mixamorigRightArm) { b.mixamorigRightArm.rotateZ(1.35); b.mixamorigRightArm.rotateX(-1.1 + f * 0.75); }
+    if (b.mixamorigLeftForeArm) b.mixamorigLeftForeArm.rotateX(-elbowBend);
+    if (b.mixamorigRightForeArm) b.mixamorigRightForeArm.rotateX(-elbowBend);
+    if (b.mixamorigLeftFoot) b.mixamorigLeftFoot.rotateX(0.7);
+    if (b.mixamorigRightFoot) b.mixamorigRightFoot.rotateX(0.7);
+
+    athlete.updateMatrixWorld(true);
+    attachAura(b.mixamorigLeftArm, b.mixamorigRightArm, f, glowHex);
+    displayAngle = Math.round(172 - f * 82);
+  }
+  else if (currentEx === 'rdl') {
+    const hinge = f * (isMistakeMode ? 1.15 : 0.92);
+    const kneeSoft = f * 0.26;
+
+    b.mixamorigHips.position.y = baseHipsY - f * 8;
+    b.mixamorigHips.position.z = -f * 16;
+
+    if (b.mixamorigLeftUpLeg) b.mixamorigLeftUpLeg.rotateX(-(hinge + kneeSoft));
+    if (b.mixamorigRightUpLeg) b.mixamorigRightUpLeg.rotateX(-(hinge + kneeSoft));
+    if (b.mixamorigLeftLeg) b.mixamorigLeftLeg.rotateX(kneeSoft * 1.8);
+    if (b.mixamorigRightLeg) b.mixamorigRightLeg.rotateX(kneeSoft * 1.8);
+
+    if (b.mixamorigSpine) b.mixamorigSpine.rotateX(hinge * (isMistakeMode ? 0.85 : 0.55));
+    if (b.mixamorigSpine1) b.mixamorigSpine1.rotateX(isMistakeMode ? 0.35 : 0.05);
+
+    // Arms hanging straight down holding barbell
+    if (b.mixamorigLeftArm) { b.mixamorigLeftArm.rotateZ(-1.38); b.mixamorigLeftArm.rotateX(-hinge * 0.85); }
+    if (b.mixamorigRightArm) { b.mixamorigRightArm.rotateZ(1.38); b.mixamorigRightArm.rotateX(-hinge * 0.85); }
+
+    athlete.updateMatrixWorld(true);
+    const handPos = new THREE.Vector3();
+    if (b.mixamorigLeftHand) b.mixamorigLeftHand.getWorldPosition(handPos);
+    barbell.visible = true;
+    barbell.position.set(0, Math.max(0.24, handPos.y), handPos.z + 0.04);
+
+    attachAura(b.mixamorigLeftLeg, b.mixamorigRightLeg, f, glowHex);
+    displayAngle = Math.round(178 - f * 83);
+  }
+  else if (currentEx === 'bench') {
+    bench.visible = true;
+    const press = 1.0 - f;
+
+    athlete.rotation.x = -Math.PI / 2;
+    athlete.position.set(0, 0.52, -0.32);
+
+    // Knees bent over end of bench
+    if (b.mixamorigLeftUpLeg) b.mixamorigLeftUpLeg.rotateX(-1.35);
+    if (b.mixamorigRightUpLeg) b.mixamorigRightUpLeg.rotateX(-1.35);
+    if (b.mixamorigLeftLeg) b.mixamorigLeftLeg.rotateX(1.35);
+    if (b.mixamorigRightLeg) b.mixamorigRightLeg.rotateX(1.35);
+
+    if (b.mixamorigLeftArm) { b.mixamorigLeftArm.rotateZ(-1.1); b.mixamorigLeftArm.rotateX(-1.35 + f * 0.65); }
+    if (b.mixamorigRightArm) { b.mixamorigRightArm.rotateZ(1.1); b.mixamorigRightArm.rotateX(-1.35 + f * 0.65); }
+    if (b.mixamorigLeftForeArm) b.mixamorigLeftForeArm.rotateX(-f * 1.35);
+    if (b.mixamorigRightForeArm) b.mixamorigRightForeArm.rotateX(-f * 1.35);
+
+    athlete.updateMatrixWorld(true);
+    barbell.visible = true;
+    barbell.position.set(0, 0.68 + press * 0.34, 0.14);
+
+    attachAura(b.mixamorigSpine2, b.mixamorigRightArm, f, glowHex);
+    displayAngle = Math.round(170 - f * 82);
+  }
+  else if (currentEx === 'pulldown') {
+    latRig.visible = true;
+    b.mixamorigHips.position.y = 0.52;
+    if (b.mixamorigLeftUpLeg) b.mixamorigLeftUpLeg.rotateX(-1.5);
+    if (b.mixamorigRightUpLeg) b.mixamorigRightUpLeg.rotateX(-1.5);
+    if (b.mixamorigLeftLeg) b.mixamorigLeftLeg.rotateX(1.5);
+    if (b.mixamorigRightLeg) b.mixamorigRightLeg.rotateX(1.5);
+
+    if (b.mixamorigSpine) b.mixamorigSpine.rotateX(isMistakeMode ? -0.45 : -0.14);
+
+    // Arms pull from overhead down to upper chest
+    if (b.mixamorigLeftArm) b.mixamorigLeftArm.rotateZ(1.25 - f * 1.55);
+    if (b.mixamorigRightArm) b.mixamorigRightArm.rotateZ(-1.25 + f * 1.55);
+    if (b.mixamorigLeftForeArm) b.mixamorigLeftForeArm.rotateZ(-0.2 - f * 1.35);
+    if (b.mixamorigRightForeArm) b.mixamorigRightForeArm.rotateZ(0.2 + f * 1.35);
+
+    athlete.updateMatrixWorld(true);
+    const barY = 1.72 - f * 0.44;
+    const latBar = latRig.getObjectByName('latBar');
+    const latCable = latRig.getObjectByName('latCable');
+    if (latBar) latBar.position.set(0, barY, 0.14);
+    if (latCable) {
+      latCable.scale.y = Math.max(0.2, 2.3 - barY);
+      latCable.position.set(0, (2.3 + barY) / 2, 0.14);
+    }
+
+    attachAura(b.mixamorigSpine2, b.mixamorigLeftArm, f, glowHex);
+    displayAngle = Math.round(168 - f * 88);
+  }
+  else if (currentEx === 'plank') {
+    const breath = Math.sin(t * 2.5) * 0.02;
+    const sag = isMistakeMode ? 0.28 : 0.0;
+
+    athlete.rotation.x = Math.PI / 2;
+    athlete.position.set(0, 0.26 + breath, -0.35);
+
+    if (b.mixamorigSpine) b.mixamorigSpine.rotateX(-sag);
+    if (b.mixamorigLeftArm) { b.mixamorigLeftArm.rotateZ(-1.35); b.mixamorigLeftArm.rotateX(-1.3); }
+    if (b.mixamorigRightArm) { b.mixamorigRightArm.rotateZ(1.35); b.mixamorigRightArm.rotateX(-1.3); }
+    if (b.mixamorigLeftForeArm) b.mixamorigLeftForeArm.rotateX(-1.45);
+    if (b.mixamorigRightForeArm) b.mixamorigRightForeArm.rotateX(-1.45);
+    if (b.mixamorigLeftFoot) b.mixamorigLeftFoot.rotateX(0.75);
+    if (b.mixamorigRightFoot) b.mixamorigRightFoot.rotateX(0.75);
+
+    athlete.updateMatrixWorld(true);
+    attachAura(b.mixamorigSpine, b.mixamorigHips, 0.75 + Math.sin(t * 3) * 0.2, glowHex);
+    displayAngle = isMistakeMode ? 152 : 180;
+    tensionPct = 92;
+  }
+
+  document.getElementById('angleVal').textContent = displayAngle + '°';
+  document.getElementById('tensionVal').textContent = tensionPct + '%';
+}
+
+// UI Wiring
+function updateHud() {
+  const ex = EXERCISES[currentEx];
+  document.getElementById('exTitle').textContent = ex.title;
+  document.getElementById('exCategory').textContent = ex.category;
+  document.getElementById('exMuscles').textContent = ex.muscles;
+  document.getElementById('jointLabel').textContent = ex.joint;
+
+  const pill = document.getElementById('coachPill');
+  const formBtn = document.getElementById('formBtn');
+  if (isMistakeMode) {
+    pill.textContent = ex.badTip;
+    pill.className = 'rounded-lg bg-red-950/90 border border-red-500/50 px-3 py-1 text-[11px] font-bold text-red-200 text-center shadow-lg';
+    formBtn.textContent = '✕ Common Mistake';
+    formBtn.className = 'rounded-lg bg-red-600/30 border border-red-500/60 px-2.5 py-1.5 text-[11px] font-extrabold text-red-300 whitespace-nowrap';
+  } else {
+    pill.textContent = ex.goodTip;
+    pill.className = 'rounded-lg bg-emerald-950/85 border border-emerald-500/40 px-3 py-1 text-[11px] font-bold text-emerald-300 text-center shadow-lg';
+    formBtn.textContent = '✓ Proper Form';
+    formBtn.className = 'rounded-lg bg-emerald-600/25 border border-emerald-500/50 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-300 whitespace-nowrap';
+  }
+
+  document.querySelectorAll('.ex-pill').forEach(btn => {
+    const active = btn.dataset.ex === currentEx;
+    btn.className = active
+      ? 'ex-pill rounded-lg bg-[#ea580c] px-3 py-1.5 text-xs font-extrabold text-white whitespace-nowrap shrink-0 shadow'
+      : 'ex-pill rounded-lg bg-slate-900/85 border border-slate-700/80 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white whitespace-nowrap shrink-0';
+  });
+}
+
+const pillsWrap = document.getElementById('exPills');
+Object.values(EXERCISES).forEach(ex => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.ex = ex.id;
+  b.textContent = ex.label;
+  b.addEventListener('click', () => {
+    currentEx = ex.id;
+    repCount = 0;
+    document.getElementById('repVal').textContent = '0';
+    updateHud();
+  });
+  pillsWrap.appendChild(b);
+});
+
+document.getElementById('playBtn').addEventListener('click', (e) => {
+  isPlaying = !isPlaying;
+  e.target.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+});
+
+document.getElementById('speedBtn').addEventListener('click', (e) => {
+  speedMult = speedMult === 1.0 ? 0.5 : 1.0;
+  e.target.textContent = speedMult.toFixed(1) + 'x';
+});
+
+document.getElementById('formBtn').addEventListener('click', () => {
+  isMistakeMode = !isMistakeMode;
+  updateHud();
+});
+
+const CAM_PRESETS = {
+  threeQuarter: { pos: [2.25, 1.4, 2.55], target: [0, 0.85, 0] },
+  side:         { pos: [3.1, 1.15, 0.0],  target: [0, 0.85, 0] },
+  front:        { pos: [0.0, 1.35, 3.15], target: [0, 0.85, 0] }
+};
+
+document.querySelectorAll('.cam-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = CAM_PRESETS[btn.dataset.cam];
+    if (!p) return;
+    camera.position.set(...p.pos);
+    controls.target.set(...p.target);
+    document.querySelectorAll('.cam-btn').forEach(b => {
+      b.className = b === btn
+        ? 'cam-btn rounded-lg bg-[#ea580c] px-2 py-1.5 text-[10px] font-bold text-white whitespace-nowrap'
+        : 'cam-btn rounded-lg bg-slate-800 px-2 py-1.5 text-[10px] font-bold text-slate-300 whitespace-nowrap';
+    });
+  });
+});
+
+window.addEventListener('resize', () => {
+  const w = mount.clientWidth;
+  const h = Math.max(1, mount.clientHeight);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+
+updateHud();
+
+// Immediate 60fps Render Loop
+let lastNow = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastNow) / 1000);
+  lastNow = now;
+  if (isPlaying) simTime += dt * speedMult;
+
+  try {
+    animateBiomechanics(simTime);
+  } catch (err) {
+    console.warn(err);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

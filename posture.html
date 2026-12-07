@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AI Form Coach · Flowmode Fitness — Preet Vihar</title>
+<meta name="description" content="Live AI camera posture & exercise form coach. 100% on-device pose tracking for squats, push-ups, bicep curls and planks. Flowmode Fitness, Preet Vihar." />
+<meta name="theme-color" content="#0f172a" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root{
+    --emerald:#22c55e;
+    --coral:#ef4444;
+    --amber:#f59e0b;
+    --orange:#ea580c;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html, body{ background:#0f172a; }
+  html{ overflow-x:hidden; }
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    border-radius:.95rem; padding:.72rem 1rem;
+    font-size:.8rem; font-weight:700; letter-spacing:.01em;
+    border:1px solid transparent; cursor:pointer; user-select:none;
+    transition: transform .16s ease, filter .16s ease, background .16s ease, border-color .16s ease;
+    white-space:nowrap;
+  }
+  .btn:active:not(:disabled){ transform: scale(.97); }
+  .btn:disabled{ opacity:.35; cursor:not-allowed; }
+
+  .btn-primary{
+    background: linear-gradient(135deg,#f97316 0%, #ea580c 100%);
+    color:#fff;
+    box-shadow: 0 10px 26px -12px rgba(234,88,12,.95);
+  }
+  .btn-primary:hover:not(:disabled){ filter:brightness(1.08); transform:translateY(-1px); }
+
+  .btn-ghost{
+    background: rgba(255,255,255,.055);
+    color:#e2e8f0;
+    border-color: rgba(255,255,255,.12);
+  }
+  .btn-ghost:hover:not(:disabled){ background: rgba(255,255,255,.11); }
+
+  .btn-danger{
+    background: rgba(239,68,68,.12);
+    color:#fca5a5;
+    border-color: rgba(239,68,68,.34);
+  }
+  .btn-danger:hover:not(:disabled){ background: rgba(239,68,68,.2); }
+
+  .btn-live{
+    background: linear-gradient(135deg,#22c55e 0%, #16a34a 100%);
+    color:#04180b;
+    box-shadow: 0 10px 26px -12px rgba(34,197,94,.95);
+  }
+
+  .tab{
+    flex: 0 0 auto;
+    border-radius: 9999px;
+    padding: .52rem 1rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color:#94a3b8;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.11);
+    cursor:pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+  }
+  .tab:hover{ color:#e2e8f0; background: rgba(255,255,255,.09); }
+  .tab.active{
+    background: linear-gradient(135deg,#22c55e 0%, #16a34a 100%);
+    border-color: transparent;
+    color:#04180b;
+    box-shadow: 0 8px 22px -10px rgba(34,197,94,.95);
+  }
+
+  #stage{ aspect-ratio: 4 / 3; }
+
+  .hud-label{
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color:#64748b;
+  }
+
+  .glow-ring{
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 60px -30px rgba(0,0,0,.9);
+  }
+
+  @keyframes pulseDot{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.35; transform:scale(.8); }
+  }
+  .live-dot{ animation: pulseDot 1.4s ease-in-out infinite; }
+
+  @keyframes shimmer{
+    0%{ background-position: -200% 0; }
+    100%{ background-position: 200% 0; }
+  }
+  .loading-shimmer{
+    background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+</style>
+</head>
+
+<body class="min-h-screen text-slate-200 antialiased">
+
+<!-- ══════════════ TOP BAR ══════════════ -->
+<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0f172a]/90 backdrop-blur-md">
+  <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3">
+    <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 text-[11px] font-black text-white shadow-lg shadow-orange-900/40">FF</span>
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate text-[12.5px] font-black tracking-[0.06em] text-white">FLOWMODE FITNESS</span>
+        <span class="block text-[9.5px] font-bold uppercase tracking-[0.22em] text-orange-400">Preet Vihar</span>
+      </span>
+    </a>
+    <span class="hidden shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-emerald-400 sm:inline-flex">
+      <span class="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live AI Coach
+    </span>
+  </div>
+</header>
+
+<main class="mx-auto w-full max-w-5xl px-4 pb-16 pt-5">
+
+  <!-- ══════════════ HEADING ══════════════ -->
+  <div class="mb-4">
+    <h1 class="text-[22px] font-black leading-tight tracking-tight text-white sm:text-3xl">
+      Live AI <span class="bg-gradient-to-r from-emerald-400 to-orange-500 bg-clip-text text-transparent">Form Coach</span>
+    </h1>
+    <p class="mt-1 text-[12.5px] leading-relaxed text-slate-400">
+      Real-time skeleton tracking, joint angles &amp; rep counting — right in your browser.
+    </p>
+  </div>
+
+  <!-- ══════════════ EXERCISE TABS ══════════════ -->
+  <div class="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1" id="tabs">
+    <button class="tab active" data-ex="squat">🏋️ Squat</button>
+    <button class="tab" data-ex="pushup">💪 Push-Up</button>
+    <button class="tab" data-ex="curl">🦾 Bicep Curl</button>
+    <button class="tab" data-ex="plank">🧘 Plank</button>
+  </div>
+
+  <!-- ══════════════ CAMERA STAGE ══════════════ -->
+  <div id="stage" class="relative w-full overflow-hidden rounded-3xl border border-white/10 bg-black glow-ring">
+
+    <video id="cam" class="absolute inset-0 h-full w-full object-cover" playsinline muted autoplay></video>
+    <canvas id="overlay" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+
+    <!-- Idle placeholder -->
+    <div id="placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0b1120] px-6 text-center">
+      <div class="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-2xl">📷</div>
+      <p class="text-[13px] font-bold text-slate-300">Camera is off</p>
+      <p class="max-w-[260px] text-[11px] leading-relaxed text-slate-500">
+        Tap <span class="font-bold text-orange-400">Start Camera</span> for live AI tracking, or try
+        <span class="font-bold text-emerald-400">Demo Mode</span> to see it work without a camera.
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loader" class="absolute inset-0 hidden flex-col items-center justify-center gap-3 bg-[#0b1120]/95 px-6 text-center">
+      <div class="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-emerald-400"></div>
+      <p id="loaderText" class="text-[12px] font-semibold text-slate-300">Warming up the AI engine…</p>
+      <div class="h-1.5 w-40 overflow-hidden rounded-full loading-shimmer"></div>
+    </div>
+
+    <!-- Top-left mode badge -->
+    <div class="pointer-events-none absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 backdrop-blur-sm">
+      <span id="modeDot" class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+      <span id="modeBadge" class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-300">Standby</span>
+    </div>
+
+    <!-- Privacy badge -->
+    <div class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-500/25 bg-black/60 px-2.5 py-1 backdrop-blur-sm">
+      <span class="text-[8.5px] font-bold tracking-wide text-emerald-400">🔒 100% On-Device AI · Video never leaves your phone.</span>
+    </div>
+  </div>
+
+  <!-- ══════════════ CONTROLS ══════════════ -->
+  <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <button id="btnStart" class="btn btn-primary">▶ Start Camera</button>
+    <button id="btnStop" class="btn btn-danger" disabled>■ Stop Camera</button>
+    <button id="btnFlip" class="btn btn-ghost" disabled>⇄ Flip Camera</button>
+    <button id="btnDemo" class="btn btn-live">✨ Demo Mode</button>
+  </div>
+
+  <!-- Engine warning -->
+  <div id="engineWarn" class="mt-3 hidden rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3">
+    <p class="text-[11.5px] font-bold text-amber-300">⚠️ AI engine couldn't load</p>
+    <p class="mt-0.5 text-[11px] leading-relaxed text-amber-200/80">
+      You appear to be offline or the CDN is blocked. Connect to the internet and reload this page. Demo Mode also needs the AI library to be downloaded once.
+    </p>
+  </div>
+
+  <!-- ══════════════ LIVE HUD ══════════════ -->
+  <div class="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+
+    <!-- Form status -->
+    <div class="rounded-2xl border border-white/10 bg-[#18181b] px-3 py-2.5">
+      <p class="hud-label">Form Status</p>
+      <p id="pill"
+         class="mt-1.5 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-extrabold tracking-[0.08em]"
+         style="background:rgba(100,116,139,.15);color:#94a3b8;border-color:rgba(100,116,139,.4);">
+        STANDBY
+      </p>
+    </div>
+
+    <!-- Joint angle -->
+    <div class="rounded-2xl border border-white/10 bg-[#18181b] px-3 py-2.5">
+      <p class="hud-label">Joint Angle</p>
+      <p id="angleVal" class="mt-0.5 text-2xl font-black leading-none tabular-nums text-white">--°</p>
+      <p id="angleTarget" class="mt-1 text-[9px] font-medium text-slate-500">Knee · Target 85°–95°</p>
+    </div>
+
+    <!-- Reps / hold -->
+    <div class="rounded-2xl border border-white/10 bg-[#18181b] px-3 py-2.5">
+      <p id="repLabel" class="hud-label">Reps</p>
+      <p id="repVal" class="mt-0.5 text-2xl font-black leading-none tabular-nums text-emerald-400">0</p>
+      <p id="repSub" class="mt-1 text-[9px] font-medium text-slate-500">Auto-counted</p>
+    </div>
+
+    <!-- Voice coach -->
+    <button id="btnVoice" class="rounded-2xl border border-white/10 bg-[#18181b] px-3 py-2.5 text-left transition hover:border-white/25">
+      <p class="hud-label">Voice Coach</p>
+      <p id="voiceState" class="mt-1 text-sm font-black tracking-wide text-slate-500">OFF</p>
+      <p class="mt-0.5 text-[9px] font-medium text-slate-500">Tap to toggle</p>
+    </button>
+
+    <!-- Coaching cue -->
+    <div class="col-span-2 rounded-2xl border border-white/10 bg-[#18181b] px-3 py-2.5 lg:col-span-4">
+      <p class="hud-label">Live Coaching Cue</p>
+      <p id="cue" class="mt-1 text-[13px] font-medium leading-snug text-slate-200">
+        Tap <span class="font-bold text-orange-400">Start Camera</span> or <span class="font-bold text-emerald-400">Demo Mode</span> to begin.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════ EXERCISE INFO CARD ══════════════ -->
+  <section id="infoCard" class="mt-4 rounded-3xl border border-white/10 bg-[#18181b] p-4 sm:p-5">
+
+    <div class="flex items-start gap-3">
+      <div id="exIcon" class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-500/20 to-orange-700/10 text-xl ring-1 ring-orange-500/25">🏋️</div>
+      <div class="min-w-0">
+        <h2 id="exName" class="text-[15px] font-black leading-tight text-white sm:text-lg">Bodyweight Squat</h2>
+        <p id="exSub" class="mt-0.5 text-[11px] leading-snug text-slate-500">Hip–Knee–Ankle tracking · torso lean check</p>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div>
+        <h3 class="hud-label">Muscles Targeted</h3>
+        <p class="mt-1.5 text-[12px] leading-relaxed">
+          <span class="font-bold text-emerald-400">Primary:</span>
+          <span id="mPrimary" class="text-slate-300">Quadriceps, Glutes</span>
+        </p>
+        <p class="mt-1 text-[12px] leading-relaxed">
+          <span class="font-bold text-slate-400">Secondary:</span>
+          <span id="mSecondary" class="text-slate-400">Hamstrings, Core</span>
+        </p>
+      </div>
+
+      <div>
+        <h3 class="hud-label">Top 3 Benefits</h3>
+        <ul id="benefits" class="mt-1.5 space-y-1.5 text-[12px] leading-snug text-slate-300"></ul>
+      </div>
+    </div>
+
+    <div class="mt-4 rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.06] p-3">
+      <h3 class="text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-400">Ideal Alignment Guide</h3>
+      <p id="alignment" class="mt-1 text-[12px] leading-relaxed text-slate-300"></p>
+    </div>
+
+    <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+      <button id="btnShare" class="btn btn-primary w-full sm:w-auto sm:flex-1">
+        <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+        Share Workout Summary on WhatsApp
+      </button>
+      <a href="index.html" class="btn btn-ghost w-full sm:w-auto">← Back to Gym Website</a>
+    </div>
+  </section>
+
+  <p class="mt-6 text-center text-[10px] leading-relaxed text-slate-600">
+    Flowmode Fitness · Preet Vihar · AI Form Coach is a training aid, not medical advice.<br>
+    Stop immediately if you feel pain. Consult a certified coach for personalised programming.
+  </p>
+</main>
+
+<!-- ══════════════ OFFLINE WATCHDOG ══════════════ -->
+<script>
+  window.__coachReady = false;
+  setTimeout(function () {
+    if (!window.__coachReady) {
+      var w = document.getElementById('engineWarn');
+      if (w) w.classList.remove('hidden');
+      var l = document.getElementById('loader');
+      if (l) l.classList.add('hidden');
+    }
+  }, 9000);
+</script>
+
+<!-- ══════════════ MAIN MODULE ══════════════ -->
+<script type="module">
+import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+/* ─────────────────────────────────────────────
+   CONSTANTS
+   ───────────────────────────────────────────── */
+const WASM_PATH  = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+const MODEL_PATH = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+
+const C_GOOD = '#22c55e';
+const C_WARN = '#f59e0b';
+const C_BAD  = '#ef4444';
+const C_IDLE = '#64748b';
+
+const POSE_CONNECTIONS = [
+  [0,1],[1,2],[2,3],[3,7],
+  [0,4],[4,5],[5,6],[6,8],
+  [9,10],
+  [11,12],[11,13],[13,15],[12,14],[14,16],
+  [15,17],[15,19],[15,21],[17,19],
+  [16,18],[16,20],[16,22],[18,20],
+  [11,23],[12,24],[23,24],
+  [23,25],[25,27],[27,29],[27,31],[29,31],
+  [24,26],[26,28],[28,30],[28,32],[30,32]
+];
+
+/* ─────────────────────────────────────────────
+   DOM
+   ───────────────────────────────────────────── */
+const $ = (id) => document.getElementById(id);
+
+const video       = $('cam');
+const canvas      = $('overlay');
+const ctx         = canvas.getContext('2d');
+const stage       = $('stage');
+const placeholder = $('placeholder');
+const loader      = $('loader');
+const loaderText  = $('loaderText');
+const modeBadge   = $('modeBadge');
+const modeDot     = $('modeDot');
+
+const btnStart = $('btnStart');
+const btnStop  = $('btnStop');
+const btnFlip  = $('btnFlip');
+const btnDemo  = $('btnDemo');
+const btnVoice = $('btnVoice');
+const btnShare = $('btnShare');
+
+const pill        = $('pill');
+const angleVal    = $('angleVal');
+const angleTarget = $('angleTarget');
+const repLabel    = $('repLabel');
+const repVal      = $('repVal');
+const repSub      = $('repSub');
+const cueEl       = $('cue');
+const voiceState  = $('voiceState');
+
+/* ─────────────────────────────────────────────
+   EXERCISE DEFINITIONS
+   ───────────────────────────────────────────── */
+const EX = {
+  squat: {
+    label: 'Squat',
+    title: 'Bodyweight / Back Squat',
+    subtitle: 'Hip–Knee–Ankle tracking · torso lean check',
+    icon: '🏋️',
+    jointName: 'Knee',
+    target: '85°–95°',
+    primary: 'Quadriceps, Gluteus Maximus',
+    secondary: 'Hamstrings, Core (TVA), Calves, Erectors',
+    benefits: [
+      'Builds explosive lower-body strength & athletic power.',
+      'Improves knee and hip mobility while torching calories.',
+      'Strengthens the core and upgrades everyday posture.'
+    ],
+    alignment: 'Feet shoulder-width apart, toes slightly out. Chest up, spine neutral, weight through mid-foot. Push hips back and down until thighs are parallel to the floor (knee ≈ 90°). Keep knees tracking over toes and heels planted — never let the chest collapse forward.'
+  },
+  pushup: {
+    label: 'Push-Up',
+    title: 'Standard Push-Up',
+    subtitle: 'Shoulder–Elbow–Wrist · body-line alignment',
+    icon: '💪',
+    jointName: 'Elbow',
+    target: '80°–95°',
+    primary: 'Pectoralis Major, Triceps Brachii',
+    secondary: 'Anterior Deltoid, Core, Serratus Anterior',
+    benefits: [
+      'Builds a strong chest, shoulders and triceps with zero equipment.',
+      'Trains full-body tension — core, glutes and legs stay braced.',
+      'Improves shoulder stability and pressing strength for the bench.'
+    ],
+    alignment: 'Hands slightly wider than shoulder-width, directly under the shoulders. Body forms one straight line from head to heels. Brace the core, squeeze glutes, tuck the ribs. Lower until the chest is a fist off the floor with elbows at ~45°, then press back up without letting the hips sag.'
+  },
+  curl: {
+    label: 'Bicep Curl',
+    title: 'Dumbbell Bicep Curl',
+    subtitle: 'Shoulder–Elbow–Wrist · elbow swing detection',
+    icon: '🦾',
+    jointName: 'Elbow',
+    target: '40°–60° peak',
+    primary: 'Biceps Brachii, Brachialis',
+    secondary: 'Brachioradialis, Forearm Flexors, Anterior Deltoid',
+    benefits: [
+      'Directly grows and defines the biceps and brachialis.',
+      'Improves grip and forearm strength for pulling movements.',
+      'Teaches strict isolation — kills momentum and cheating reps.'
+    ],
+    alignment: 'Stand tall, ribs down, shoulders back. Pin the elbows to your sides — they should not drift forward or swing. Curl the weight up by bending only at the elbow until the forearm nearly touches the bicep, squeeze for a beat, then lower for a slow 3-second count to full extension.'
+  },
+  plank: {
+    label: 'Plank',
+    title: 'Forearm Plank (Isometric Hold)',
+    subtitle: 'Shoulder–Hip–Ankle straightness · hold timer',
+    icon: '🧘',
+    jointName: 'Body Line',
+    target: '175°–180°',
+    primary: 'Transverse Abdominis, Rectus Abdominis',
+    secondary: 'Obliques, Glutes, Shoulders, Quads',
+    benefits: [
+      'Builds deep core stability that protects the lower back.',
+      'Improves posture by strengthening the anti-extension chain.',
+      'Zero-equipment isometric hold you can do anywhere, anytime.'
+    ],
+    alignment: 'Elbows directly under the shoulders, forearms flat. Body forms one rigid line from the crown of the head to the heels — no sagging hips, no piked butt. Tuck the pelvis, brace as if bracing for a punch, breathe steadily and hold.'
+  }
+};
+
+/* ─────────────────────────────────────────────
+   STATE
+   ───────────────────────────────────────────── */
+let landmarker   = null;
+let stream       = null;
+let facingMode   = 'user';
+let running      = false;
+let demoMode     = false;
+let rafId        = null;
+let lastVideoTime = -1;
+let demoStart    = 0;
+let curEx        = 'squat';
+let curStatus    = 'idle';
+let voiceOn      = false;
+let lastSpokenAt = 0;
+let lastSpokenTxt = '';
+
+const state = {
+  reps: 0,
+  reached: false,
+  hold: 0,
+  holdLast: 0
+};
+
+/* ─────────────────────────────────────────────
+   MATH HELPERS
+   ───────────────────────────────────────────── */
+function angleAt(a, b, c) {
+  if (!a || !b || !c) return null;
+  const v1x = a.x - b.x, v1y = a.y - b.y;
+  const v2x = c.x - b.x, v2y = c.y - b.y;
+  const m1 = Math.hypot(v1x, v1y);
+  const m2 = Math.hypot(v2x, v2y);
+  if (m1 < 1e-6 || m2 < 1e-6) return null;
+  let cos = (v1x * v2x + v1y * v2y) / (m1 * m2);
+  cos = Math.max(-1, Math.min(1, cos));
+  return (Math.acos(cos) * 180) / Math.PI;
+}
+
+function tiltFromVertical(upper, lower) {
+  if (!upper || !lower) return null;
+  const dx = upper.x - lower.x;
+  const dy = upper.y - lower.y;
+  if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) return null;
+  return (Math.atan2(Math.abs(dx), Math.abs(dy)) * 180) / Math.PI;
+}
+
+const vis = (p) => p && (p.visibility === undefined || p.visibility > 0.5);
+
+/* ─────────────────────────────────────────────
+   LANDMARK SIDE SELECTION
+   ───────────────────────────────────────────── */
+const LEFT  = { sh: 11, el: 13, wr: 15, hp: 23, kn: 25, an: 27 };
+const RIGHT = { sh: 12, el: 14, wr: 16, hp: 24, kn: 26, an: 28 };
+
+function pickSide(pts) {
+  let lv = 0, rv = 0;
+  [11,13,15,23,25,27].forEach(i => { lv += (pts[i] && pts[i].visibility !== undefined) ? pts[i].visibility : 1; });
+  [12,14,16,24,26,28].forEach(i => { rv += (pts[i] && pts[i].visibility !== undefined) ? pts[i].visibility : 1; });
+  return lv >= rv ? LEFT : RIGHT;
+}
+
+/* ─────────────────────────────────────────────
+   EVALUATION ENGINE
+   ───────────────────────────────────────────── */
+function evaluate(pts) {
+  if (!pts || pts.length < 29) return null;
+
+  const s = pickSide(pts);
+  const sh = pts[s.sh], el = pts[s.el], wr = pts[s.wr];
+  const hp = pts[s.hp], kn = pts[s.kn], an = pts[s.an];
+
+  if (!sh || !el || !wr || !hp || !kn || !an) return null;
+  if (!vis(sh) || !vis(hp) || !vis(kn) || !vis(an)) return null;
+
+  if (curEx === 'squat') {
+    const kneeA = angleAt(hp, kn, an);
+    const lean  = tiltFromVertical(sh, hp);
+    if (kneeA === null || lean === null) return null;
+
+    if (kneeA < 100) state.reached = true;
+    if (kneeA > 155 && state.reached) { state.reps++; state.reached = false; }
+
+    let status, cue;
+    if (lean > 38) {
+      status = 'bad';
+      cue = 'Chest up! Keep your torso upright and push your hips back, not down.';
+    } else if (kneeA > 150) {
+      status = 'good';
+      cue = 'Tall and stacked. Hips back and down — control the descent.';
+    } else if (kneeA > 105) {
+      status = 'warn';
+      cue = 'Go deeper — sink until your knees reach about 90 degrees.';
+    } else {
+      status = 'good';
+      cue = 'Perfect depth! Drive through your heels and stand tall.';
+    }
+    return { status, angle: kneeA, angleLabel: 'Knee', target: '85°–95°', cue };
+  }
+
+  if (curEx === 'pushup') {
+    const elbA  = angleAt(sh, el, wr);
+    const bodyA = angleAt(sh, hp, an);
+    if (elbA === null) return null;
+
+    if (elbA < 95) state.reached = true;
+    if (elbA > 150 && state.reached) { state.reps++; state.reached = false; }
+
+    let status, cue;
+    if (bodyA !== null && bodyA < 155) {
+      status = 'bad';
+      cue = 'Hips are sagging — brace your core and squeeze your glutes hard.';
+    } else if (elbA > 155) {
+      status = 'good';
+      cue = 'Strong plank line. Lower your chest until the elbows reach 90°.';
+    } else if (elbA > 100) {
+      status = 'warn';
+      cue = 'Lower a little more — chest toward the floor, elbows at 45°.';
+    } else {
+      status = 'good';
+      cue = 'Full depth! Press up and keep your body in one straight line.';
+    }
+    return { status, angle: elbA, angleLabel: 'Elbow', target: '80°–95°', cue };
+  }
+
+  if (curEx === 'curl') {
+    const elbA    = angleAt(sh, el, wr);
+    const armTilt = tiltFromVertical(sh, el);
+    if (elbA === null) return null;
+
+    if (elbA < 60) state.reached = true;
+    if (elbA > 150 && state.reached) { state.reps++; state.reached = false; }
+
+    let status, cue;
+    if (armTilt !== null && armTilt > 28) {
+      status = 'bad';
+      cue = 'Elbow is swinging — pin it to your side and isolate the bicep.';
+    } else if (elbA > 150) {
+      status = 'good';
+      cue = 'Full extension. Curl up slowly and squeeze at the top.';
+    } else if (elbA > 65) {
+      status = 'warn';
+      cue = 'Squeeze higher — bring your forearm up toward your shoulder.';
+    } else {
+      status = 'good';
+      cue = 'Peak contraction! Lower for a slow 3-second count.';
+    }
+    return { status, angle: elbA, angleLabel: 'Elbow', target: '40°–60° peak', cue };
+  }
+
+  // plank
+  const bodyA = angleAt(sh, hp, an);
+  if (bodyA === null) return null;
+
+  let status, cue;
+  if (bodyA >= 172) {
+    status = 'good';
+    cue = 'Perfect plank — brace, breathe, hold it right there!';
+  } else if (bodyA >= 160) {
+    status = 'warn';
+    cue = 'Hips a touch off — tuck your pelvis and tighten your core.';
+  } else {
+    status = 'bad';
+    cue = 'Hips are sagging — lift them until your body is one straight line.';
+  }
+  return { status, angle: bodyA, angleLabel: 'Body Line', target: '175°–180°', cue };
+}
+
+/* ─────────────────────────────────────────────
+   DEMO MODE ANIMATED SKELETON
+   ───────────────────────────────────────────── */
+function demoPose(t) {
+  const pts = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 0 }));
+
+  const cycle = 9;
+  const tt = t % cycle;
+  const good = tt < 4.5;
+  const u = good ? tt / 4.5 : (tt - 4.5) / 4.5;
+  const s = (1 - Math.cos(2 * Math.PI * u)) / 2;   // 0 → 1 → 0
+
+  const d    = good ? s : s * 0.30;                // squat depth factor
+  const lean = good ? 0.02 * s : 0.30 * s;         // forward torso lean
+
+  const ankle    = { x: 0.50, y: 0.90 };
+  const knee     = { x: 0.50 + 0.05 * d, y: 0.72 + 0.02 * d };
+  const hip      = { x: 0.50 - 0.06 * d, y: 0.50 + 0.21 * d };
+  const shoulder = { x: hip.x + lean, y: hip.y - 0.26 + 0.03 * d };
+  const head     = { x: shoulder.x + 0.02 + lean * 0.15, y: shoulder.y - 0.135 };
+  const elbow    = { x: shoulder.x + lean * 0.45 - 0.01, y: shoulder.y + 0.12 };
+  const wrist    = { x: shoulder.x + lean * 0.85 - 0.02, y: shoulder.y + 0.235 };
+  const heel     = { x: ankle.x - 0.035, y: 0.930 };
+  const toe      = { x: ankle.x + 0.045, y: 0.945 };
+
+  const set = (idx, p) => { pts[idx] = { x: p.x, y: p.y, visibility: 0.95 }; };
+
+  set(0, head);
+  set(1, { x: head.x - 0.012, y: head.y + 0.01 });
+  set(2, { x: head.x + 0.012, y: head.y - 0.005 });
+  set(3, { x: head.x + 0.02,  y: head.y - 0.005 });
+  set(4, { x: head.x - 0.012, y: head.y + 0.01 });
+  set(5, { x: head.x + 0.012, y: head.y - 0.005 });
+  set(6, { x: head.x + 0.02,  y: head.y - 0.005 });
+  set(7, { x: head.x - 0.02,  y: head.y + 0.005 });
+  set(8, { x: head.x + 0.028, y: head.y + 0.005 });
+  set(9,  { x: head.x + 0.03, y: head.y + 0.055 });
+  set(10, { x: head.x + 0.032, y: head.y + 0.055 });
+
+  set(11, shoulder); set(12, shoulder);
+  set(13, elbow);    set(14, elbow);
+  set(15, wrist);    set(16, wrist);
+  set(23, hip);      set(24, hip);
+  set(25, knee);     set(26, knee);
+  set(27, ankle);    set(28, ankle);
+  set(29, heel);     set(30, heel);
+  set(31, toe);      set(32, toe);
+
+  return pts;
+}
+
+/* ─────────────────────────────────────────────
+   CANVAS PROJECTION & RENDER
+   ───────────────────────────────────────────── */
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+}
+
+function project(nx, ny, mirror) {
+  const cw = canvas.clientWidth;
+  const ch = canvas.clientHeight;
+  let x = mirror ? 1 - nx : nx;
+
+  let vw, vh;
+  if (demoMode || !video.videoWidth) { vw = 4; vh = 3; }
+  else { vw = video.videoWidth; vh = video.videoHeight; }
+
+  const scale = Math.max(cw / vw, ch / vh);
+  const dw = vw * scale;
+  const dh = vh * scale;
+  const ox = (cw - dw) / 2;
+  const oy = (ch - dh) / 2;
+
+  return { x: ox + x * dw, y: oy + ny * dh };
+}
+
+function statusColor(st) {
+  if (st === 'good') return C_GOOD;
+  if (st === 'warn') return C_WARN;
+  if (st === 'bad')  return C_BAD;
+  return C_IDLE;
+}
+
+function render(pts) {
+  const cw = canvas.clientWidth;
+  const ch = canvas.clientHeight;
+  ctx.clearRect(0, 0, cw, ch);
+  if (!pts) return;
+
+  const mirror = !demoMode && facingMode === 'user';
+  const col = statusColor(curStatus);
+  const s = pickSide(pts);
+
+  drawGuide(pts, s, mirror, col);
+
+  const P = (i) => project(pts[i].x, pts[i].y, mirror);
+  const ok = (i) => pts[i] && vis(pts[i]);
+
+  // soft underglow
+  ctx.strokeStyle = hexA(col, 0.22);
+  ctx.lineWidth = 9;
+  for (const [a, b] of POSE_CONNECTIONS) {
+    if (!ok(a) || !ok(b)) continue;
+    const pa = P(a), pb = P(b);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.stroke();
+  }
+
+  // crisp skeleton
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 3;
+  for (const [a, b] of POSE_CONNECTIONS) {
+    if (!ok(a) || !ok(b)) continue;
+    const pa = P(a), pb = P(b);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.stroke();
+  }
+
+  // joints
+  for (let i = 0; i < 33; i++) {
+    if (!ok(i)) continue;
+    const p = P(i);
+    const r = (i === 0 || i === 11 || i === 12 || i === 23 || i === 24 || i === 25 || i === 26) ? 5 : 3.2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r + 2.5, 0, Math.PI * 2);
+    ctx.strokeStyle = hexA(col, 0.35);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.lineWidth = 3;
+  }
+
+  // highlight the tracked joint
+  let focus = null;
+  if (curEx === 'squat') focus = pts[s.kn];
+  else if (curEx === 'pushup' || curEx === 'curl') focus = pts[s.el];
+  else if (curEx === 'plank') focus = pts[s.hp];
+
+  if (focus && vis(focus)) {
+    const p = project(focus.x, focus.y, mirror);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+    ctx.strokeStyle = hexA(col, 0.55);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
+    ctx.strokeStyle = hexA(col, 0.22);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+}
+
+function drawGuide(pts, s, mirror, col) {
+  const guideCol = 'rgba(34,197,94,0.85)';
+  ctx.save();
+  ctx.setLineDash([7, 7]);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = guideCol;
+
+  const seg = (ax, ay, bx, by) => {
+    const a = project(ax, ay, mirror);
+    const b = project(bx, by, mirror);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  };
+
+  if (curEx === 'squat') {
+    const hp = pts[s.hp];
+    if (hp) {
+      // ideal vertical torso axis
+      seg(hp.x, 0.06, hp.x, hp.y);
+      // ideal depth marker
+      seg(hp.x - 0.16, 0.71, hp.x + 0.16, 0.71);
+    }
+  } else if (curEx === 'pushup' || curEx === 'plank') {
+    const sh = pts[s.sh], an = pts[s.an];
+    if (sh && an) seg(sh.x, sh.y, an.x, an.y);
+  } else if (curEx === 'curl') {
+    const el = pts[s.el], sh = pts[s.sh];
+    if (el && sh) seg(el.x, sh.y - 0.05, el.x, sh.y + 0.32);
+  }
+
+  ctx.restore();
+}
+
+function hexA(hex, a) {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+/* ─────────────────────────────────────────────
+   HUD UPDATE
+   ───────────────────────────────────────────── */
+const PILL_BG = {
+  good: 'rgba(34,197,94,.15)',
+  warn: 'rgba(245,158,11,.15)',
+  bad:  'rgba(239,68,68,.15)',
+  idle: 'rgba(100,116,139,.15)'
+};
+const PILL_FG = {
+  good: '#22c55e',
+  warn: '#f59e0b',
+  bad:  '#ef4444',
+  idle: '#94a3b8'
+};
+const PILL_BD = {
+  good: 'rgba(34,197,94,.45)',
+  warn: 'rgba(245,158,11,.45)',
+  bad:  'rgba(239,68,68,.45)',
+  idle: 'rgba(100,116,139,.4)'
+};
+const PILL_TXT = {
+  good: 'PERFECT FORM',
+  warn: 'ADJUST POSTURE',
+  bad:  'FIX ALIGNMENT',
+  idle: 'STANDBY'
+};
+
+function updateHUD(res) {
+  const st = res ? res.status : 'idle';
+
+  pill.textContent = PILL_TXT[st];
+  pill.style.background  = PILL_BG[st];
+  pill.style.color       = PILL_FG[st];
+  pill.style.borderColor = PILL_BD[st];
+
+  if (!res) {
+    angleVal.textContent = '--°';
+    angleTarget.textContent = `${EX[curEx].jointName} · Target ${EX[curEx].target}`;
+    if (!running) {
+      cueEl.textContent = 'Tap Start Camera or Demo Mode to begin.';
+    } else if (demoMode) {
+      cueEl.textContent = 'Demo running — watch the skeleton change colour with form.';
+    } else {
+      cueEl.textContent = 'Step back so your full body is visible in the frame.';
+    }
+  } else {
+    angleVal.textContent = Math.round(res.angle) + '°';
+    angleTarget.textContent = `${res.angleLabel} · Target ${res.target}`;
+    cueEl.textContent = res.cue;
+  }
+
+  if (curEx === 'plank') {
+    repLabel.textContent = 'Hold Time';
+    repVal.textContent = state.hold.toFixed(1) + 's';
+    repSub.textContent = 'Isometric hold';
+  } else {
+    repLabel.textContent = 'Reps';
+    repVal.textContent = String(state.reps);
+    repSub.textContent = 'Auto-counted';
+  }
+}
+
+/* ─────────────────────────────────────────────
+   VOICE COACH
+   ───────────────────────────────────────────── */
+function speak(text) {
+  if (!voiceOn || !text) return;
+  if (!('speechSynthesis' in window)) return;
+
+  const now = performance.now();
+  if (now - lastSpokenAt < 2500) return;
+  if (text === lastSpokenTxt && now - lastSpokenAt < 9000) return;
+
+  lastSpokenAt = now;
+  lastSpokenTxt = text;
+
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 1.02;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    u.lang = 'en-IN';
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* ignore */ }
+}
+
+function setVoice(on) {
+  voiceOn = on;
+  voiceState.textContent = on ? 'ON' : 'OFF';
+  voiceState.style.color = on ? '#22c55e' : '#64748b';
+  btnVoice.style.borderColor = on ? 'rgba(34,197,94,.45)' : 'rgba(255,255,255,.1)';
+  if (!on && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (on) speak('Voice coach on.');
+}
+
+/* ─────────────────────────────────────────────
+   MAIN LOOP
+   ───────────────────────────────────────────── */
+function handlePose(pts, now) {
+  // plank hold timer
+  if (curEx === 'plank') {
+    const dt = Math.min((now - state.holdLast) / 1000, 0.15);
+    state.holdLast = now;
+    if (pts) {
+      const tmp = evaluate(pts);
+      if (tmp && (tmp.status === 'good' || tmp.status === 'warn')) {
+        state.hold += dt;
+      }
+    }
+  }
+
+  const res = pts ? evaluate(pts) : null;
+  curStatus = res ? res.status : 'idle';
+
+  render(pts);
+  updateHUD(res);
+
+  if (res) speak(res.cue);
+}
+
+function loop() {
+  if (!running) return;
+  rafId = requestAnimationFrame(loop);
+
+  const now = performance.now();
+
+  if (demoMode) {
+    const pts = demoPose((now - demoStart) / 1000);
+    handlePose(pts, now);
+    return;
+  }
+
+  if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+    lastVideoTime = video.currentTime;
+    let pts = null;
+    try {
+      const out = landmarker.detectForVideo(video, now);
+      if (out && out.landmarks && out.landmarks.length > 0) {
+        pts = out.landmarks[0];
+      }
+    } catch (e) { /* skip frame */ }
+    handlePose(pts, now);
+  }
+}
+
+function startLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  running = true;
+  lastVideoTime = -1;
+  rafId = requestAnimationFrame(loop);
+}
+
+function stopLoop() {
+  running = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = null;
+}
+
+/* ─────────────────────────────────────────────
+   MEDIAPIPE
+   ───────────────────────────────────────────── */
+async function initLandmarker() {
+  if (landmarker) return landmarker;
+
+  loaderText.textContent = 'Loading pose AI model…';
+  loader.classList.remove('hidden');
+  loader.classList.add('flex');
+
+  const vision = await FilesetResolver.forVisionTasks(WASM_PATH);
+
+  const options = {
+    baseOptions: {
+      modelAssetPath: MODEL_PATH,
+      delegate: 'GPU'
+    },
+    runningMode: 'VIDEO',
+    numPoses: 1,
+    minPoseDetectionConfidence: 0.5,
+    minPosePresenceConfidence: 0.5,
+    minTrackingConfidence: 0.5,
+    outputSegmentationMasks: false
+  };
+
+  try {
+    landmarker = await PoseLandmarker.createFromOptions(vision, options);
+  } catch (e) {
+    options.baseOptions.delegate = 'CPU';
+    landmarker = await PoseLandmarker.createFromOptions(vision, options);
+  }
+
+  loader.classList.add('hidden');
+  loader.classList.remove('flex');
+  return landmarker;
+}
+
+/* ─────────────────────────────────────────────
+   CAMERA
+   ───────────────────────────────────────────── */
+async function openStream() {
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+
+  stream = await navigator.mediaDevices.getUserMedia({
+    video: {
+      facingMode: { ideal: facingMode },
+      width:  { ideal: 1280 },
+      height: { ideal: 720 }
+    },
+    audio: false
+  });
+
+  video.srcObject = stream;
+  video.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
+  await video.play();
+
+  if (!video.videoWidth) {
+    await new Promise((resolve) => {
+      video.onloadedmetadata = () => resolve();
+      setTimeout(resolve, 1500);
+    });
+  }
+}
+
+function closeStream() {
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  video.srcObject = null;
+}
+
+/* ─────────────────────────────────────────────
+   MODE BADGE
+   ───────────────────────────────────────────── */
+function setModeBadge(text, color) {
+  modeBadge.textContent = text;
+  modeDot.style.background = color;
+  modeDot.style.boxShadow = `0 0 8px ${color}`;
+}
+
+/* ─────────────────────────────────────────────
+   CONTROLS
+   ───────────────────────────────────────────── */
+async function startCamera() {
+  if (running && !demoMode) return;
+
+  stopEverything();
+
+  btnStart.disabled = true;
+  btnStart.textContent = '⟳ Starting…';
+  placeholder.classList.add('hidden');
+  setModeBadge('Loading', '#f59e0b');
+
+  try {
+    await initLandmarker();
+
+    loaderText.textContent = 'Requesting camera access…';
+    loader.classList.remove('hidden');
+    loader.classList.add('flex');
+
+    await openStream();
+
+    loader.classList.add('hidden');
+    loader.classList.remove('flex');
+
+    demoMode = false;
+    demoStart = 0;
+    resetCounters();
+
+    resizeCanvas();
+    startLoop();
+
+    setModeBadge('Live', '#22c55e');
+    btnStart.disabled = true;
+    btnStop.disabled = false;
+    btnFlip.disabled = false;
+    btnDemo.textContent = '✨ Demo Mode';
+    btnDemo.classList.remove('btn-danger');
+    btnDemo.classList.add('btn-live');
+
+    speak('Camera live. Let us check your form.');
+  } catch (err) {
+    loader.classList.add('hidden');
+    loader.classList.remove('flex');
+    placeholder.classList.remove('hidden');
+    setModeBadge('Camera blocked', '#ef4444');
+    btnStart.disabled = false;
+    btnStart.textContent = '▶ Start Camera';
+
+    let msg = 'Camera could not start. ';
+    if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
+      msg += 'Camera permission was denied. Allow camera access in your browser settings, or try Demo Mode.';
+    } else if (err && err.name === 'NotFoundError') {
+      msg += 'No camera found on this device. Try Demo Mode instead.';
+    } else if (err && (err.name === 'NotReadableError' || err.name === 'AbortError')) {
+      msg += 'The camera is busy in another app. Close it and retry, or try Demo Mode.';
+    } else {
+      msg += 'Try Demo Mode to see the coach in action without a camera.';
+    }
+    cueEl.textContent = msg;
+    setTimeout(() => { btnStart.textContent = '▶ Start Camera'; }, 1200);
+  }
+}
+
+function stopEverything() {
+  stopLoop();
+  closeStream();
+  demoMode = false;
+  btnStop.disabled = true;
+  btnFlip.disabled = true;
+  btnStart.disabled = false;
+  btnStart.textContent = '▶ Start Camera';
+  placeholder.classList.remove('hidden');
+  setModeBadge('Standby', '#64748b');
+  curStatus = 'idle';
+  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  updateHUD(null);
+
+  btnDemo.textContent = '✨ Demo Mode';
+  btnDemo.classList.remove('btn-danger');
+  btnDemo.classList.add('btn-live');
+
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function stopCamera() {
+  stopEverything();
+  resetCounters();
+  cueEl.textContent = 'Camera stopped. Tap Start Camera or Demo Mode to resume.';
+}
+
+async function flipCamera() {
+  if (!running || demoMode) return;
+  const wasRunning = running;
+  btnFlip.disabled = true;
+  btnFlip.textContent = '⟳ Flipping…';
+
+  try {
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    await openStream();
+    resizeCanvas();
+    if (!wasRunning) startLoop();
+  } catch (e) {
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    cueEl.textContent = 'Could not switch camera on this device.';
+  } finally {
+    btnFlip.disabled = false;
+    btnFlip.textContent = '⇄ Flip Camera';
+  }
+}
+
+function toggleDemo() {
+  if (demoMode) {
+    // exit demo
+    stopEverything();
+    resetCounters();
+    cueEl.textContent = 'Demo stopped. Tap Start Camera or Demo Mode to resume.';
+    return;
+  }
+
+  stopLoop();
+  closeStream();
+
+  demoMode = true;
+  demoStart = performance.now();
+  resetCounters();
+
+  placeholder.classList.add('hidden');
+  loader.classList.add('hidden');
+  loader.classList.remove('flex');
+
+  btnStop.disabled = false;
+  btnFlip.disabled = true;
+  btnStart.disabled = false;
+  btnStart.textContent = '▶ Start Camera';
+
+  btnDemo.textContent = '✕ Exit Demo';
+  btnDemo.classList.remove('btn-live');
+  btnDemo.classList.add('btn-danger');
+
+  setModeBadge('Demo', '#22c55e');
+
+  resizeCanvas();
+  startLoop();
+
+  speak('Demo mode. Watch the skeleton turn red when form breaks down.');
+}
+
+/* ─────────────────────────────────────────────
+   COUNTERS & EXERCISE SWITCHING
+   ───────────────────────────────────────────── */
+function resetCounters() {
+  state.reps = 0;
+  state.reached = false;
+  state.hold = 0;
+  state.holdLast = performance.now();
+}
+
+function setExercise(key) {
+  curEx = key;
+  resetCounters();
+
+  document.querySelectorAll('#tabs .tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.ex === key);
+  });
+
+  updateInfoCard();
+  updateHUD(null);
+  curStatus = 'idle';
+
+  if (running) {
+    const ex = EX[key];
+    speak(`Now coaching ${ex.label}.`);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   INFO CARD
+   ───────────────────────────────────────────── */
+function updateInfoCard() {
+  const ex = EX[curEx];
+  $('exIcon').textContent = ex.icon;
+  $('exName').textContent = ex.title;
+  $('exSub').textContent = ex.subtitle;
+  $('mPrimary').textContent = ex.primary;
+  $('mSecondary').textContent = ex.secondary;
+  $('alignment').textContent = ex.alignment;
+
+  $('benefits').innerHTML = ex.benefits
+    .map(b => `<li class="flex gap-2"><span class="shrink-0 text-emerald-400">✓</span><span>${b}</span></li>`)
+    .join('');
+}
+
+/* ─────────────────────────────────────────────
+   WHATSAPP SHARE
+   ───────────────────────────────────────────── */
+function shareWorkout() {
+  const ex = EX[curEx];
+  const perf = (curEx === 'plank')
+    ? `I held a solid plank for ${state.hold.toFixed(1)} seconds`
+    : `I completed ${state.reps} ${ex.label} rep${state.reps === 1 ? '' : 's'}`;
+
+  const msg =
+`💪 *Flowmode Fitness — AI Form Coach*
+
+Exercise: *${ex.title}*
+Result: ${perf}
+Form checked live by on-device AI pose tracking 🤖
+
+Train smart at *Flowmode Fitness, Preet Vihar* 🔥
+📍 Book your session: index.html`;
+
+  const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ─────────────────────────────────────────────
+   EVENT WIRING
+   ───────────────────────────────────────────── */
+btnStart.addEventListener('click', startCamera);
+btnStop.addEventListener('click', stopCamera);
+btnFlip.addEventListener('click', flipCamera);
+btnDemo.addEventListener('click', toggleDemo);
+btnVoice.addEventListener('click', () => setVoice(!voiceOn));
+btnShare.addEventListener('click', shareWorkout);
+
+document.querySelectorAll('#tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => setExercise(tab.dataset.ex));
+});
+
+// Resize handling
+const ro = new ResizeObserver(() => resizeCanvas());
+ro.observe(stage);
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(resizeCanvas, 250);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  if (!document.hidden) {
+    lastVideoTime = -1;
+    state.holdLast = performance.now();
+  }
+});
+
+/* ─────────────────────────────────────────────
+   BOOT
+   ───────────────────────────────────────────── */
+function boot() {
+  resizeCanvas();
+  updateInfoCard();
+  updateHUD(null);
+  setVoice(false);
+  setExercise('squat');
+
+  // Hide the placeholder skeleton canvas until something runs
+  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+  window.__coachReady = true;
+
+  const warn = document.getElementById('engineWarn');
+  if (warn) warn.classList.add('hidden');
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    cueEl.textContent = 'This browser does not support camera access. Use Demo Mode instead.';
+  }
+}
+
+boot();
+
+// Clean up on page unload
+window.addEventListener('pagehide', () => {
+  stopLoop();
+  closeStream();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+</script>
+</body>
+</html>
